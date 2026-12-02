@@ -166,7 +166,7 @@
 
               <!-- Status Badge -->
               <td class="px-3 text-center">
-                <span class="badge rounded-pill px-2.5 py-1.5 fw-bold uppercase-label border" :class="getStatusBadgeClasses(phieu)">
+                <span class="badge px-2 py-1 fw-bold uppercase-label border" :class="getStatusBadgeClasses(phieu)">
                   {{ getStatusText(phieu) }}
                 </span>
               </td>
@@ -300,7 +300,7 @@ const getStatusBadgeClasses = (phieu) => {
   }
   switch (phieu.trangThai) {
     case 'CHO_DUYET': return 'bg-warning-subtle text-warning border-warning-subtle';
-    case 'DANG_MUON': return 'bg-teal-subtle text-teal border-teal-subtle';
+    case 'DANG_MUON': return 'bg-navy-subtle text-navy border-navy';
     case 'DA_TRA': return 'bg-success-subtle text-success border-success-subtle';
     case 'DA_HUY': return 'bg-light text-secondary border-light-subtle';
     default: return 'bg-light text-secondary border-light-subtle';
@@ -323,17 +323,17 @@ const handleImageError = (e) => {
 const requestExtension = async (id) => {
   const confirmed = await Swal.fire({
     title: 'Xin gia hạn sách?',
-    html: `<div class="text-slate-600 fs-6 mt-2">Yêu cầu gia hạn thêm thời gian mượn đang sách của bạn đang được xét duyệt.</div>`,
+    html: `<div class="text-muted fs-6 mt-2">Yêu cầu gia hạn thêm thời gian mượn đang sách của bạn đang được xét duyệt.</div>`,
     showCancelButton: true,
-    confirmButtonColor: '#0d9488',
-    cancelButtonColor: '#64748b',
+    confirmButtonColor: '#1a365d',
+    cancelButtonColor: '#1a365d',
     cancelButtonText: 'Quay lại',
     confirmButtonText: 'Gửi yêu cầu',
     customClass: {
-      popup: 'custom-alert-popup p-4 rounded-4 shadow-xl',
+      popup: 'custom-alert-popup p-4 shadow',
       title: 'fw-bold fs-5 text-dark mb-1',
-      confirmButton: 'btn btn-teal rounded-pill px-4 py-2 fw-bold shadow-sm',
-      cancelButton: 'btn btn-light border rounded-pill px-4 py-2'
+      confirmButton: 'btn btn-primary px-4 py-2 fw-bold',
+      cancelButton: 'btn btn-outline-primary px-4 py-2'
     },
     buttonsStyling: false
   });
@@ -351,9 +351,9 @@ const requestExtension = async (id) => {
         `,
         confirmButtonText: 'Đã Hiểu',
         customClass: {
-          popup: 'custom-alert-popup p-4 rounded-4 shadow-xl',
+          popup: 'custom-alert-popup p-4 shadow',
           title: 'fw-bold fs-5 text-dark mb-1',
-          confirmButton: 'btn btn-teal rounded-pill px-4 py-2 fw-bold shadow-sm'
+          confirmButton: 'btn btn-primary px-4 py-2 fw-bold'
         },
         buttonsStyling: false
       });
@@ -455,18 +455,6 @@ onMounted(() => {
   font-weight: 700;
   transition: all 0.2s ease;
   cursor: pointer;
-}
-
-.text-teal {
-  color: var(--navy) !important;
-}
-
-.bg-teal-subtle {
-  background-color: var(--bs-primary-bg-subtle) !important;
-}
-
-.border-teal-subtle {
-  border-color: var(--bs-primary-border-subtle) !important;
 }
 
 .bg-warning-subtle {

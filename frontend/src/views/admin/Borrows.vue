@@ -341,7 +341,7 @@ const handleAction = async (id, action, confirmMessage) => {
         title: actionLabels[action] || 'Xử lý phiếu mượn',
         message: successMessage,
         type: 'borrow',
-        icon: 'bi-check2-circle text-teal'
+        icon: 'bi-check2-circle text-navy'
       });
 
       fetchBorrows();

@@ -252,7 +252,7 @@ const updateReader = async () => {
             title: 'Cập nhật độc giả',
             message: `Hồ sơ độc giả ${editForm.value.hoLot} ${editForm.value.ten} đã được chỉnh sửa.`,
             type: 'system',
-            icon: 'bi-person-check-fill text-teal'
+            icon: 'bi-person-check-fill text-navy'
         });
 
         if (editModalInstance) editModalInstance.hide();

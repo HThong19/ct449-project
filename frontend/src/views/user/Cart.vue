@@ -222,7 +222,7 @@ const submitBorrowRequest = async () => {
             title: 'Gửi yêu cầu mượn thành công',
             message: `Bạn vừa gửi yêu cầu mượn sách: ${bookTitles}`,
             type: 'borrow',
-            icon: 'bi-journal-arrow-up text-teal'
+            icon: 'bi-journal-arrow-up text-navy'
         });
 
         await notify.borrowSuccess(bookTitles, '14 ngày kể từ khi nhận sách');

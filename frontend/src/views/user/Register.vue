@@ -193,7 +193,7 @@ const showTerms = () => {
             <p><strong>3. Bảo quản:</strong> Độc giả có trách nhiệm giữ gìn sách nguyên vẹn. Sách hư hỏng hoặc mất sẽ bị xử lý theo quy định.</p>
           </div>
         `,
-        confirmButtonColor: '#0d9488',
+        confirmButtonColor: '#1a365d',
         confirmButtonText: 'Đã hiểu'
     });
 };
@@ -212,7 +212,7 @@ const handleRegister = async () => {
             icon: 'success',
             title: 'Đăng ký thành công!',
             text: 'Tài khoản độc giả của bạn đã được khởi tạo. Vui lòng đăng nhập!',
-            confirmButtonColor: '#0d9488',
+            confirmButtonColor: '#1a365d',
             confirmButtonText: 'Đăng nhập ngay'
         }).then(() => {
             router.push('/login');

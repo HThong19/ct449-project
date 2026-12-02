@@ -179,7 +179,7 @@ const handleLogin = async () => {
             title: 'Đăng nhập thất bại',
             text: errorMsg,
             icon: null,
-            confirmButtonColor: '#0d9488'
+            confirmButtonColor: '#1a365d'
         });
     } finally {
         isLoading.value = false;

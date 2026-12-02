@@ -8,7 +8,7 @@ export const useNotificationStore = defineStore('notification', {
         unreadCount: (state) => state.notifications.filter(n => !n.isRead).length,
     },
     actions: {
-        addNotification({ title, message, type = 'info', icon = 'bi-info-circle text-teal' }) {
+        addNotification({ title, message, type = 'info', icon = 'bi-info-circle text-navy' }) {
             const timeString = new Date().toLocaleTimeString('vi-VN', {
                 hour: '2-digit',
                 minute: '2-digit'

@@ -49,7 +49,7 @@ api.interceptors.response.use(
                 icon: 'error',
                 title: 'Lỗi!',
                 text: message,
-                confirmButtonColor: '#0284c7'
+                confirmButtonColor: '#1a365d'
             });
         }
 

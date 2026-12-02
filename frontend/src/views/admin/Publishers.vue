@@ -214,7 +214,7 @@ const savePublisher = async () => {
                 title: 'Thêm Nhà xuất bản',
                 message: `Đã bổ sung NXB "${formData.value.tenNXB}" vào hệ thống.`,
                 type: 'system',
-                icon: 'bi-building text-teal'
+                icon: 'bi-building text-navy'
             });
         }
         if (modalInstance) modalInstance.hide();

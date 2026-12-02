@@ -106,7 +106,7 @@ const submitForm = () => {
         icon: 'success',
         title: 'Đã gửi thành công!',
         text: 'Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể.',
-        confirmButtonColor: '#0284c7',
+        confirmButtonColor: '#1a365d',
         background: '#fff',
         backdrop: `rgba(0,0,0,0.4)`
     });

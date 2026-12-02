@@ -121,7 +121,7 @@ const saveSettings = async () => {
             title: 'Cập nhật quy định thư viện',
             message: `Quy định mới: ${settings.value.soNgayMuonToiDa} ngày mượn, phạt ${settings.value.phiPhatTrenNgay.toLocaleString()}đ/ngày, tối đa ${settings.value.soSachMuonToiDa} cuốn.`,
             type: 'system',
-            icon: 'bi-gear-fill text-teal'
+            icon: 'bi-gear-fill text-navy'
         });
     } catch (error) {
         console.error("Lỗi lưu cài đặt:", error);

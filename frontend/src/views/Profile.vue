@@ -481,14 +481,6 @@ onMounted(() => {
   box-shadow: 0 6px 14px rgba(26, 54, 93, 0.4);
 }
 
-.text-teal {
-  color: var(--navy) !important;
-}
-
-.bg-teal-subtle {
-  background-color: var(--bs-primary-bg-subtle) !important;
-}
-
 .reputation-card {
   background-color: rgba(248, 250, 252, 0.8);
   border: 1px solid rgba(226, 232, 240, 0.8);
@@ -632,23 +624,6 @@ onMounted(() => {
   color: #94a3b8;
   cursor: not-allowed;
   border-color: #e2e8f0;
-}
-
-.btn-teal,
-.btn-orange {
-  background-color: var(--navy);
-  border: none;
-  color: white;
-  border-radius: 8px;
-  padding: 11px 24px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.btn-outline-teal {
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  background-color: transparent;
 }
 
 .option-item {
