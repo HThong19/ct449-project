@@ -1,0 +1,26 @@
+---
+description: Agent không dùng git/GitHub; phải hỏi trước khi tạo hoặc xóa file
+alwaysApply: true
+---
+
+# Quyền agent — git và thao tác file
+
+Chủ repo tự quản lý git/GitHub. Rule này áp dụng mọi phiên, mọi file trong thư mục dự án.
+
+## Cấm git và GitHub
+
+Không chạy lệnh, tool, hay thao tác liên quan đến git hoặc GitHub, kể cả chỉ đọc. Ví dụ (không đủ hết):
+
+- `git` (status, diff, log, add, commit, checkout, branch, push, pull, stash, rebase, …)
+- `gh` và API GitHub (PR, issue, release, clone, remote, …)
+- Sửa `.git/`, remote, hook, GitHub Actions vì mục đích git/GitHub
+
+Nếu người dùng yêu cầu commit, push, PR, hay thao tác git/GitHub: **từ chối** và nhắc họ tự làm. Không đề xuất lệnh git thay thế.
+
+## Tạo / xóa file — phải hỏi trước
+
+Trước khi **tạo file mới** hoặc **xóa file** (kể cả thư mục, rename nếu tạo path mới hoặc xóa path cũ): **dừng và hỏi**, chờ người dùng duyệt rõ ràng.
+
+Được phép **sửa nội dung file đã có** mà không hỏi, trừ khi người dùng nói khác.
+
+Không tạo/xóa trước rồi hỏi sau. Không dùng workaround (ghi đè file khác, shell `rm`/`ni`, v.v.).
