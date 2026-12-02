@@ -349,3 +349,8 @@ body {
 a {
   text-decoration: none !important;
 }
+
+.bg-page { background-color: var(--page) !important; }
+.bg-navy { background-color: var(--navy) !important; }
+.bg-navy-dark { background-color: var(--navy-dark) !important; }
+.text-navy { color: var(--navy) !important; }

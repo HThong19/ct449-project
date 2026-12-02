@@ -8,7 +8,7 @@
 
 <style scoped>
 .footer-custom {
-    background: #0f172a !important; /* Slate 900 */
+    background: var(--navy-dark) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 </style>

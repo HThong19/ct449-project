@@ -1,5 +1,5 @@
 <template>
-    <div class="d-flex flex-column min-vh-100 bg-light text-dark">
+    <div class="d-flex flex-column min-vh-100 bg-page text-dark">
         <AppHeader />
 
         <main class="flex-grow-1 container py-4 mx-auto" style="margin-top: 85px; max-width: 1200px;">
