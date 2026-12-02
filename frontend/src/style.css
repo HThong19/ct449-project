@@ -157,6 +157,16 @@ body {
   --bs-btn-disabled-border-color: var(--navy);
 }
 
+.pagination {
+  --bs-pagination-color: var(--navy);
+  --bs-pagination-hover-color: var(--navy-dark);
+  --bs-pagination-focus-color: var(--navy-dark);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.25);
+  --bs-pagination-active-color: #fff;
+  --bs-pagination-active-bg: var(--navy);
+  --bs-pagination-active-border-color: var(--navy);
+}
+
 .card {
   --bs-card-bg: var(--surface);
   --bs-card-border-color: var(--border);
@@ -354,5 +364,8 @@ a {
 .bg-page { background-color: var(--page) !important; }
 .bg-navy { background-color: var(--navy) !important; }
 .bg-navy-dark { background-color: var(--navy-dark) !important; }
+.bg-navy-subtle { background-color: var(--bs-primary-bg-subtle) !important; }
 .text-navy { color: var(--navy) !important; }
 .border-navy { border-color: var(--navy) !important; }
+.text-gold { color: var(--gold) !important; }
+.bg-gold-subtle { background-color: #f8f1dc !important; }

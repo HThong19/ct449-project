@@ -4,61 +4,61 @@
     <!-- Header Toolbar -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
-        <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-card-checklist text-teal" style="color: #0d9488;"></i>
+        <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
+          <i class="bi bi-card-checklist text-navy"></i>
           <span>Quản Lý Mượn Trả Sách</span>
         </h4>
-        <p class="text-slate-400 small mb-0">Theo dõi tiến độ duyệt mượn, gia hạn, thu hồi và tính phí phạt trễ hạn</p>
+        <p class="text-muted small mb-0">Theo dõi tiến độ duyệt mượn, gia hạn, thu hồi và tính phí phạt trễ hạn</p>
       </div>
 
       <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-white border border-slate-200 text-slate-700 btn-sm fw-semibold shadow-xs" @click="fetchBorrows">
+        <button class="btn btn-outline-primary btn-sm fw-semibold" @click="fetchBorrows">
           <i class="bi bi-arrow-clockwise me-1"></i> Làm mới
         </button>
       </div>
     </div>
 
     <!-- Category Tabs -->
-    <div class="card border-0 shadow-xs rounded-3 bg-white p-2">
+    <div class="card rounded-3 bg-white p-2">
       <ul class="nav nav-pills gap-1">
         <li class="nav-item">
-          <button 
-            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
+          <button
+            class="nav-link border-0 fw-semibold px-3 py-2 rounded-2 small text-muted"
             :class="{ 'active-tab': currentTab === '' }"
             @click="changeTab('')">
             Tất cả ({{ borrows.length }})
           </button>
         </li>
         <li class="nav-item">
-          <button 
-            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small position-relative text-slate-600"
+          <button
+            class="nav-link border-0 fw-semibold px-3 py-2 rounded-2 small position-relative text-muted"
             :class="{ 'active-tab': currentTab === 'CHO_DUYET' }"
             @click="changeTab('CHO_DUYET')">
             Chờ duyệt
-            <span v-if="countPending > 0" class="badge rounded-pill bg-red-600 text-white ms-1.5 px-2 py-0.5" style="background-color: #dc2626;">
+            <span v-if="countPending > 0" class="badge bg-danger ms-1">
               {{ countPending }}
             </span>
           </button>
         </li>
         <li class="nav-item">
-          <button 
-            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
+          <button
+            class="nav-link border-0 fw-semibold px-3 py-2 rounded-2 small text-muted"
             :class="{ 'active-tab': currentTab === 'DANG_MUON' }"
             @click="changeTab('DANG_MUON')">
             Đang mượn
           </button>
         </li>
         <li class="nav-item">
-          <button 
-            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
+          <button
+            class="nav-link border-0 fw-semibold px-3 py-2 rounded-2 small text-muted"
             :class="{ 'active-tab': currentTab === 'DA_TRA' }"
             @click="changeTab('DA_TRA')">
             Đã trả
           </button>
         </li>
         <li class="nav-item">
-          <button 
-            class="nav-link border-0 fw-semibold px-3.5 py-2 rounded-2 small text-slate-600"
+          <button
+            class="nav-link border-0 fw-semibold px-3 py-2 rounded-2 small text-muted"
             :class="{ 'active-tab': currentTab === 'DA_HUY' }"
             @click="changeTab('DA_HUY')">
             Đã hủy
@@ -68,10 +68,10 @@
     </div>
 
     <!-- Borrows Table Card -->
-    <div class="card border-0 shadow-xs rounded-3 bg-white overflow-hidden">
+    <div class="card rounded-3 bg-white overflow-hidden">
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-          <thead class="bg-slate-50 text-slate-500 border-bottom" style="font-size: 11px;">
+          <thead>
             <tr>
               <th scope="col" class="ps-4 py-3">MÃ PHIẾU</th>
               <th scope="col" class="py-3">ĐỘC GIẢ</th>
@@ -81,41 +81,41 @@
               <th scope="col" class="text-end pe-4 py-3">XỬ LÝ THAO TÁC</th>
             </tr>
           </thead>
-          <tbody class="divide-y text-slate-700">
+          <tbody>
             <tr v-if="isLoading">
               <td colspan="6" class="text-center py-5">
-                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
-                <div class="text-slate-400 small fw-medium">Đang nạp danh sách phiếu mượn...</div>
+                <div class="spinner-border text-navy mx-auto mb-2" style="width: 2rem; height: 2rem;"></div>
+                <div class="text-muted small fw-medium">Đang nạp danh sách phiếu mượn...</div>
               </td>
             </tr>
 
             <tr v-else-if="filteredBorrows.length === 0">
-              <td colspan="6" class="text-center py-5 text-slate-400">
-                <i class="bi bi-clipboard-x fs-1 d-block mb-2 text-slate-300"></i>
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-clipboard-x fs-1 d-block mb-2"></i>
                 Không có phiếu mượn nào nằm trong danh mục này.
               </td>
             </tr>
 
             <tr v-else v-for="phieu in filteredBorrows" :key="phieu._id">
               <!-- Code -->
-              <td class="ps-4 py-3 font-mono text-slate-500 fw-bold" style="font-size: 12px;">
+              <td class="ps-4 py-3 font-monospace text-muted fw-bold" style="font-size: 12px;">
                 #{{ phieu._id ? phieu._id.slice(-6).toUpperCase() : 'N/A' }}
               </td>
 
               <!-- Reader -->
               <td class="py-3">
-                <div class="fw-bold text-slate-800">{{ phieu.maDocGia?.hoLot }} {{ phieu.maDocGia?.ten }}</div>
-                <div class="small text-slate-400 font-mono d-flex align-items-center gap-1" style="font-size: 11px;">
+                <div class="fw-bold">{{ phieu.maDocGia?.hoLot }} {{ phieu.maDocGia?.ten }}</div>
+                <div class="small text-muted font-monospace d-flex align-items-center gap-1">
                   <i class="bi bi-telephone-fill"></i>{{ phieu.maDocGia?.dienThoai || 'Chưa có SĐT' }}
                 </div>
               </td>
 
               <!-- Book -->
               <td class="py-3">
-                <div class="d-flex align-items-center gap-2.5">
-                  <img :src="getImageUrl(phieu.maSach?.hinhAnh)" class="rounded border bg-slate-50 flex-shrink-0"
+                <div class="d-flex align-items-center gap-2">
+                  <img :src="getImageUrl(phieu.maSach?.hinhAnh)" class="rounded border bg-page flex-shrink-0"
                     style="width: 32px; height: 46px; object-fit: cover;" @error="handleImageError">
-                  <span class="fw-semibold text-slate-800 text-truncate" style="max-width: 200px;">
+                  <span class="fw-semibold text-truncate" style="max-width: 200px;">
                     {{ phieu.maSach?.tenSach || 'Sách đã bị xóa' }}
                   </span>
                 </div>
@@ -123,15 +123,14 @@
 
               <!-- Due Date -->
               <td class="py-3">
-                <div v-if="phieu.trangThai === 'CHO_DUYET'" class="text-slate-400 fst-italic small">Chưa duyệt</div>
-                <div v-else-if="phieu.trangThai === 'DA_HUY'" class="text-slate-400 fst-italic small">-</div>
+                <div v-if="phieu.trangThai === 'CHO_DUYET'" class="text-muted fst-italic small">Chưa duyệt</div>
+                <div v-else-if="phieu.trangThai === 'DA_HUY'" class="text-muted fst-italic small">-</div>
                 <div v-else>
-                  <div class="fw-bold font-mono"
-                    :class="isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? 'text-red-600' : 'text-slate-800'"
-                    :style="{ color: isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? '#dc2626' : '#1e293b' }">
-                    <i class="bi bi-calendar-event me-1 text-slate-400"></i>{{ formatDate(phieu.hanTra) }}
+                  <div class="fw-bold font-monospace"
+                    :class="isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? 'text-danger' : ''">
+                    <i class="bi bi-calendar-event me-1 text-muted"></i>{{ formatDate(phieu.hanTra) }}
                   </div>
-                  <div v-if="phieu.trangThai === 'DA_TRA'" class="small text-emerald-700 font-mono mt-0.5" style="color: #047857;">
+                  <div v-if="phieu.trangThai === 'DA_TRA'" class="small text-success font-monospace mt-1">
                     <i class="bi bi-check-all me-1"></i>Đã trả: {{ formatDate(phieu.ngayTraThucTe) }}
                   </div>
                 </div>
@@ -139,19 +138,19 @@
 
               <!-- Status -->
               <td class="text-center py-3">
-                <span class="badge border px-3 py-1.5 fw-bold" :class="getStatusBadgeClass(phieu)" :style="getStatusBadgeStyle(phieu)">
+                <span class="badge border px-3 py-1 fw-bold" :class="getStatusBadgeClass(phieu)" :style="getStatusBadgeStyle(phieu)">
                   {{ getStatusText(phieu) }}
                 </span>
 
                 <div v-if="phieu.tienPhat > 0" class="mt-1">
-                  <span class="badge border px-2.5 py-1 font-mono fw-bold"
-                    :style="phieu.daThanhToanPhat ? 'background-color: #ecfdf5; color: #047857; border-color: #a7f3d0;' : 'background-color: #fef2f2; color: #dc2626; border-color: #fecaca;'">
+                  <span class="badge border px-2 py-1 font-monospace fw-bold"
+                    :class="phieu.daThanhToanPhat ? 'bg-success-subtle text-success border-success-subtle' : 'bg-danger-subtle text-danger border-danger-subtle'">
                     Phạt: {{ formatCurrency(phieu.tienPhat) }}
                     <i v-if="phieu.daThanhToanPhat" class="bi bi-check-circle-fill ms-1"></i>
                   </span>
 
-                  <div v-if="phieu.trangThaiGiaHan === 'CHO_DUYET_GIA_HAN'" class="mt-1.5">
-                    <span class="badge bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs" style="background-color: #fef3c7; color: #92400e; border-color: #fcd34d;">
+                  <div v-if="phieu.trangThaiGiaHan === 'CHO_DUYET_GIA_HAN'" class="mt-1">
+                    <span class="badge border" style="background-color: #fff6dd; color: #6b4f1d; border-color: #f0e0a8;">
                       <i class="bi bi-bell-fill me-1"></i>Xin gia hạn!
                     </span>
                   </div>
@@ -163,11 +162,11 @@
                 
                 <template v-if="phieu.trangThai === 'CHO_DUYET'">
                   <div class="d-inline-flex gap-1">
-                    <button class="btn btn-sm btn-teal fw-bold text-white shadow-2xs px-3" style="background-color: #0d9488; border-color: #0d9488;"
+                    <button class="btn btn-sm btn-primary fw-bold px-3"
                       @click="handleAction(phieu._id, 'approve', 'Duyệt mượn sách này?')">
                       <i class="bi bi-check-lg me-1"></i> Duyệt
                     </button>
-                    <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5" style="color: #dc2626;"
+                    <button class="btn btn-sm btn-outline-danger px-2"
                       @click="handleAction(phieu._id, 'reject', 'Từ chối yêu cầu này?')">
                       Từ chối
                     </button>
@@ -176,24 +175,24 @@
 
                 <template v-if="phieu.trangThai === 'DANG_MUON'">
                   <div v-if="phieu.trangThaiGiaHan === 'CHO_DUYET_GIA_HAN'" class="mb-2 d-inline-flex gap-1">
-                    <button class="btn btn-sm btn-emerald-700 text-white fw-bold shadow-2xs px-2.5" style="background-color: #047857;"
+                    <button class="btn btn-sm btn-primary fw-bold px-2"
                       @click="handleAction(phieu._id, 'extend-approve', 'Duyệt cho phép gia hạn sách này?')">
                       <i class="bi bi-check-lg"></i> Duyệt GH
                     </button>
-                    <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs px-2.5" style="color: #dc2626;"
+                    <button class="btn btn-sm btn-outline-danger px-2"
                       @click="handleAction(phieu._id, 'extend-reject', 'Từ chối gia hạn sách này?')">
                       Từ chối GH
                     </button>
                   </div>
 
-                  <button class="btn btn-sm btn-teal fw-bold text-white shadow-2xs px-3 ms-1" style="background-color: #0d9488; border-color: #0d9488;"
+                  <button class="btn btn-sm btn-primary fw-bold px-3 ms-1"
                     @click="handleAction(phieu._id, 'return', 'Xác nhận độc giả đã trả sách?')">
                     <i class="bi bi-box-arrow-in-down me-1"></i> Nhận Trả Sách
                   </button>
                 </template>
 
                 <template v-if="phieu.trangThai === 'DA_TRA' && phieu.tienPhat > 0 && !phieu.daThanhToanPhat">
-                  <button class="btn btn-sm btn-red fw-bold text-white shadow-2xs px-3" style="background-color: #dc2626; border-color: #dc2626;"
+                  <button class="btn btn-sm btn-outline-danger fw-bold px-3"
                     @click="handleAction(phieu._id, 'pay-fine', `Xác nhận thu ${formatCurrency(phieu.tienPhat)} tiền phạt?`)">
                     <i class="bi bi-cash-coin me-1"></i> Thu Tiền Phạt
                   </button>
@@ -287,19 +286,19 @@ const getStatusBadgeClass = (phieu) => {
 
 const getStatusBadgeStyle = (phieu) => {
   if (phieu.trangThai === 'DANG_MUON' && isOverdue(phieu.hanTra)) {
-    return 'background-color: #fef2f2; color: #dc2626; border-color: #fecaca;';
+    return 'background-color: #f8d7da; color: #842029; border-color: #f5c2c7;';
   }
   switch (phieu.trangThai) {
     case 'CHO_DUYET':
-      return 'background-color: #fffbeb; color: #d97706; border-color: #fde68a;';
+      return 'background-color: #fff6dd; color: #6b4f1d; border-color: #f0e0a8;';
     case 'DANG_MUON':
-      return 'background-color: #f0fdf4; color: #0d9488; border-color: #bbf7d0;';
+      return 'background-color: #e8eef5; color: #1a365d; border-color: #c5d0e0;';
     case 'DA_TRA':
-      return 'background-color: #ecfdf5; color: #047857; border-color: #a7f3d0;';
+      return 'background-color: #d1e7dd; color: #0f5132; border-color: #a3cfbb;';
     case 'DA_HUY':
-      return 'background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1;';
+      return 'background-color: #f4f6f8; color: #5c6773; border-color: #e2e8f0;';
     default:
-      return 'background-color: #f1f5f9; color: #334155; border-color: #e2e8f0;';
+      return 'background-color: #f4f6f8; color: #5c6773; border-color: #e2e8f0;';
   }
 };
 
@@ -359,25 +358,8 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-100 { background-color: #f1f5f9; }
-.bg-slate-900 { background-color: #0f172a; }
-
-.border-slate-200 { border-color: #e2e8f0 !important; }
-
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
-
-.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
-.shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
-
-.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-
 .nav-link.active-tab {
-  background-color: #0d9488 !important;
+  background-color: var(--navy) !important;
   color: #ffffff !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
 }
-
-.hover-bg-red-50:hover { background-color: #fef2f2 !important; }
 </style>

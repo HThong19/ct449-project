@@ -4,22 +4,22 @@
         <!-- Header Toolbar -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-                    <i class="bi bi-journal-bookmark-fill text-teal" style="color: #0d9488;"></i>
+                <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-journal-bookmark-fill text-navy"></i>
                     <span>Kho Sách Thư Viện</span>
                 </h4>
             </div>
 
             <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-emerald-outline btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3 py-2 border rounded-3 text-emerald-700 bg-white hover-bg-emerald-50"
-                    @click="exportExcel" :disabled="isExporting" style="color: #047857; border-color: #a7f3d0;">
+                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold d-inline-flex align-items-center gap-2 px-3 py-2"
+                    @click="exportExcel" :disabled="isExporting">
                     <span v-if="isExporting" class="spinner-border spinner-border-sm"></span>
-                    <i v-else class="bi bi-file-earmark-excel-fill text-emerald-600" style="color: #059669;"></i> 
+                    <i v-else class="bi bi-file-earmark-excel-fill"></i>
                     <span>Xuất Excel</span>
                 </button>
 
-                <button type="button" class="btn btn-teal btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 text-white shadow-xs"
-                    @click="openModal()" style="background-color: #0d9488; border-color: #0d9488;">
+                <button type="button" class="btn btn-primary btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3 py-2"
+                    @click="openModal()">
                     <i class="bi bi-plus-lg fs-6"></i>
                     <span>Thêm Sách Mới</span>
                 </button>
@@ -27,23 +27,23 @@
         </div>
 
         <!-- Search & Filter Card -->
-        <div class="card border-0 shadow-xs rounded-3 bg-white">
+        <div class="card rounded-3 bg-white">
             <div class="card-body p-3">
                 <form @submit.prevent="handleSearch" class="row g-2">
                     <div class="col-12 col-md-9">
                         <div class="input-group">
-                            <span class="input-group-text bg-slate-50 border-slate-200 text-slate-400">
+                            <span class="input-group-text bg-page text-muted">
                                 <i class="bi bi-search"></i>
                             </span>
-                            <input type="text" class="form-control border-slate-200 bg-white text-slate-800" v-model="searchQuery"
+                            <input type="text" class="form-control bg-white" v-model="searchQuery"
                                 placeholder="Nhập tên sách, tác giả hoặc từ khóa để tìm kiếm...">
                         </div>
                     </div>
                     <div class="col-12 col-md-3 d-flex gap-2">
-                        <button type="submit" class="btn btn-teal fw-bold w-100 text-white shadow-xs" style="background-color: #0d9488; border-color: #0d9488;">
+                        <button type="submit" class="btn btn-outline-primary fw-semibold w-100">
                             Tìm Kiếm
                         </button>
-                        <button type="button" class="btn btn-light border text-slate-600" @click="resetSearch" title="Đặt lại tìm kiếm">
+                        <button type="button" class="btn btn-outline-primary" @click="resetSearch" title="Đặt lại tìm kiếm">
                             <i class="bi bi-x-circle"></i>
                         </button>
                     </div>
@@ -52,10 +52,10 @@
         </div>
 
         <!-- Books Table Card -->
-        <div class="card border-0 shadow-xs rounded-3 bg-white overflow-hidden">
+        <div class="card rounded-3 bg-white overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-slate-50 text-slate-500 border-bottom" style="font-size: 11px;">
+                    <thead>
                         <tr>
                             <th scope="col" class="ps-4 py-3">SÁCH & NĂM XB</th>
                             <th scope="col" class="py-3">TÁC GIẢ</th>
@@ -65,17 +65,17 @@
                             <th scope="col" class="text-end pe-4 py-3">THAO TÁC</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y text-slate-700">
+                    <tbody>
                         <tr v-if="isLoading">
                             <td colspan="6" class="text-center py-5">
-                                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
-                                <div class="text-slate-400 small fw-medium">Đang nạp danh sách sách...</div>
+                                <div class="spinner-border text-navy mx-auto mb-2" style="width: 2rem; height: 2rem;"></div>
+                                <div class="text-muted small fw-medium">Đang nạp danh sách sách...</div>
                             </td>
                         </tr>
 
                         <tr v-else-if="books.length === 0">
-                            <td colspan="6" class="text-center py-5 text-slate-400">
-                                <i class="bi bi-inbox fs-1 d-block mb-2 text-slate-300"></i>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
                                 Không tìm thấy cuốn sách nào khớp với yêu cầu.
                             </td>
                         </tr>
@@ -83,39 +83,38 @@
                         <tr v-else v-for="book in books" :key="book._id">
                             <td class="ps-4 py-3">
                                 <div class="d-flex align-items-center gap-3">
-                                    <img :src="getImageUrl(book.hinhAnh)" class="rounded-2 border bg-slate-50 flex-shrink-0"
+                                    <img :src="getImageUrl(book.hinhAnh)" class="rounded-2 border bg-page flex-shrink-0"
                                         style="width: 42px; height: 58px; object-fit: cover;" @error="handleImageError">
                                     <div>
-                                        <h6 class="mb-0 fw-bold text-slate-800 text-truncate" style="max-width: 220px;">
+                                        <h6 class="mb-0 fw-bold text-truncate" style="max-width: 220px;">
                                             {{ book.tenSach }}
                                         </h6>
-                                        <span class="text-slate-400 small" style="font-size: 11px;">
-                                            Năm xuất bản: <strong class="text-slate-600">{{ book.namXuatBan || 'N/A' }}</strong>
+                                        <span class="text-muted small">
+                                            Năm xuất bản: <strong>{{ book.namXuatBan || 'N/A' }}</strong>
                                         </span>
                                     </div>
                                 </div>
                             </td>
 
-                            <td class="py-3 text-slate-700 fw-medium">
+                            <td class="py-3 fw-medium">
                                 {{ book.tacGia }}
                             </td>
 
                             <td class="py-3">
-                                <span class="badge bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1.5 fw-semibold">
+                                <span class="badge bg-page text-dark border px-2 py-1 fw-semibold">
                                     {{ book.maNXB?.tenNXB || 'Chưa cập nhật' }}
                                 </span>
                             </td>
 
-                            <td class="py-3 fw-bold text-emerald-700 font-mono" style="color: #047857;">
+                            <td class="py-3 fw-bold font-monospace">
                                 {{ formatCurrency(book.donGia) }}
                             </td>
 
                             <td class="text-center py-3">
-                                <div class="d-inline-flex align-items-center gap-1.5 px-3 py-1 bg-slate-50 border rounded-pill small">
-                                    <span class="fw-bold text-slate-800" title="Tổng số sách nhập kho">{{ book.soQuyen }}</span>
-                                    <span class="text-slate-400">/</span>
-                                    <span :class="book.soQuyenHienTai > 0 ? 'text-teal-700 fw-bold' : 'text-red-600 fw-bold'" 
-                                          :style="{ color: book.soQuyenHienTai > 0 ? '#0d9488' : '#dc2626' }"
+                                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-page border rounded small">
+                                    <span class="fw-bold" title="Tổng số sách nhập kho">{{ book.soQuyen }}</span>
+                                    <span class="text-muted">/</span>
+                                    <span :class="book.soQuyenHienTai > 0 ? 'text-success fw-bold' : 'text-danger fw-bold'"
                                           title="Số sách hiện đang sẵn có">
                                         {{ book.soQuyenHienTai }}
                                     </span>
@@ -124,13 +123,13 @@
 
                             <td class="text-end pe-4 py-3">
                                 <div class="d-inline-flex align-items-center gap-1">
-                                    <button type="button" class="btn btn-sm btn-white text-teal border border-slate-200 shadow-2xs hover-bg-teal-50 px-2.5 py-1.5"
-                                        @click="openModal(book)" title="Chỉnh sửa sách" style="color: #0d9488;">
+                                    <button type="button" class="btn btn-sm btn-outline-primary px-2 py-1"
+                                        @click="openModal(book)" title="Chỉnh sửa sách">
                                         <i class="bi bi-pencil-square"></i>
                                     </button>
 
-                                    <button type="button" class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5"
-                                        @click="deleteBook(book._id)" title="Xóa sách" style="color: #dc2626;">
+                                    <button type="button" class="btn btn-sm btn-outline-danger px-2 py-1"
+                                        @click="deleteBook(book._id)" title="Xóa sách">
                                         <i class="bi bi-trash3"></i>
                                     </button>
                                 </div>
@@ -143,17 +142,15 @@
 
         <!-- Pagination -->
         <nav v-if="totalPages > 1 && !isLoading" class="d-flex justify-content-center mt-2">
-            <ul class="pagination pagination-sm shadow-xs m-0">
+            <ul class="pagination pagination-sm m-0">
                 <li class="page-item" :class="{ disabled: currentPage === 1 }">
-                    <button type="button" class="page-link text-slate-700" @click="changePage(currentPage - 1)">Trở lại</button>
+                    <button type="button" class="page-link" @click="changePage(currentPage - 1)">Trở lại</button>
                 </li>
                 <li class="page-item" v-for="page in totalPages" :key="page" :class="{ active: page === currentPage }">
-                    <button type="button" class="page-link" 
-                        :style="{ backgroundColor: page === currentPage ? '#0d9488' : '', borderColor: page === currentPage ? '#0d9488' : '' }"
-                        @click="changePage(page)">{{ page }}</button>
+                    <button type="button" class="page-link" @click="changePage(page)">{{ page }}</button>
                 </li>
                 <li class="page-item" :class="{ disabled: currentPage === totalPages }">
-                    <button type="button" class="page-link text-slate-700" @click="changePage(currentPage + 1)">Tiếp theo</button>
+                    <button type="button" class="page-link" @click="changePage(currentPage + 1)">Tiếp theo</button>
                 </li>
             </ul>
         </nav>
@@ -161,68 +158,68 @@
         <!-- Book Edit / Create Modal -->
         <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content border-0 rounded-3 shadow-lg">
+                <div class="modal-content rounded-3 shadow">
                     
-                    <div class="modal-header bg-slate-900 text-white border-bottom-0 py-3 px-4">
+                    <div class="modal-header py-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-book-fill text-teal-400 fs-5" style="color: #2dd4bf;"></i>
-                            <h5 class="modal-title fw-bold text-white fs-6">
+                            <i class="bi bi-book-fill text-navy fs-5"></i>
+                            <h5 class="modal-title fw-bold text-navy fs-6">
                                 {{ isEditing ? 'Chỉnh Sửa Thông Tin Sách' : 'Thêm Sách Mới Vào Kho' }}
                             </h5>
                         </div>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
 
                     <div class="modal-body p-4 text-start">
                         <form @submit.prevent="saveBook" id="bookForm" class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Tên sách <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-slate-50 border-slate-200" v-model="formData.tenSach" placeholder="Nhập tên sách" required>
+                                <label class="form-label fw-semibold small mb-1">Tên sách <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" v-model="formData.tenSach" placeholder="Nhập tên sách" required>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Tác giả <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-slate-50 border-slate-200" v-model="formData.tacGia" placeholder="Nhập tên tác giả" required>
+                                <label class="form-label fw-semibold small mb-1">Tác giả <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" v-model="formData.tacGia" placeholder="Nhập tên tác giả" required>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Nhà Xuất Bản <span class="text-danger">*</span></label>
-                                <select class="form-select bg-slate-50 border-slate-200" v-model="formData.maNXB" required>
+                                <label class="form-label fw-semibold small mb-1">Nhà Xuất Bản <span class="text-danger">*</span></label>
+                                <select class="form-select" v-model="formData.maNXB" required>
                                     <option value="" disabled>-- Chọn nhà xuất bản --</option>
                                     <option v-for="nxb in publishers" :key="nxb._id" :value="nxb._id">{{ nxb.tenNXB }}</option>
                                 </select>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Năm xuất bản</label>
-                                <input type="number" class="form-control bg-slate-50 border-slate-200" v-model="formData.namXuatBan" min="1000">
+                                <label class="form-label fw-semibold small mb-1">Năm xuất bản</label>
+                                <input type="number" class="form-control" v-model="formData.namXuatBan" min="1000">
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Đơn giá (VNĐ) <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control bg-slate-50 border-slate-200" v-model="formData.donGia" min="0" required>
+                                <label class="form-label fw-semibold small mb-1">Đơn giá (VNĐ) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" v-model="formData.donGia" min="0" required>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Tổng số quyển (Nhập kho) <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control bg-slate-50 border-slate-200" v-model="formData.soQuyen" min="1" required>
-                                <small v-if="isEditing" class="text-slate-400" style="font-size: 11px;">Số sách sẵn có sẽ tự động được điều chỉnh tương ứng.</small>
+                                <label class="form-label fw-semibold small mb-1">Tổng số quyển (Nhập kho) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" v-model="formData.soQuyen" min="1" required>
+                                <small v-if="isEditing" class="text-muted">Số sách sẵn có sẽ tự động được điều chỉnh tương ứng.</small>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label text-slate-700 fw-semibold small mb-1">Ảnh bìa sách</label>
-                                <input type="file" class="form-control bg-slate-50 border-slate-200" accept="image/*" @change="handleFileUpload">
+                                <label class="form-label fw-semibold small mb-1">Ảnh bìa sách</label>
+                                <input type="file" class="form-control" accept="image/*" @change="handleFileUpload">
                                 <div class="mt-2 d-flex align-items-center gap-3" v-if="imagePreview || formData.hinhAnh">
-                                    <img :src="imagePreview || getImageUrl(formData.hinhAnh)" class="rounded border shadow-xs" style="height: 75px; width: 55px; object-fit: cover;" @error="handleImageError">
-                                    <span class="text-emerald-700 small fw-semibold" style="color: #047857;"><i class="bi bi-check-circle-fill me-1"></i>Xem trước ảnh bìa</span>
+                                    <img :src="imagePreview || getImageUrl(formData.hinhAnh)" class="rounded border" style="height: 75px; width: 55px; object-fit: cover;" @error="handleImageError">
+                                    <span class="text-success small fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Xem trước ảnh bìa</span>
                                 </div>
                             </div>
                         </form>
                     </div>
 
-                    <div class="modal-footer bg-slate-50 border-top-0 py-3 px-4">
-                        <button type="button" class="btn btn-light border text-slate-600 fw-semibold" data-bs-dismiss="modal">Hủy bỏ</button>
-                        <button type="submit" form="bookForm" class="btn btn-teal fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background-color: #0d9488; border-color: #0d9488;">
+                    <div class="modal-footer py-3 px-4">
+                        <button type="button" class="btn btn-outline-primary fw-semibold" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="submit" form="bookForm" class="btn btn-primary fw-bold px-4" :disabled="isSaving">
                             <span v-if="isSaving" class="spinner-border spinner-border-sm me-2"></span>
                             {{ isEditing ? 'Cập Nhật Sách' : 'Thêm Mới Về Kho' }}
                         </button>
@@ -405,7 +402,7 @@ const deleteBook = async (id) => {
         text: 'Sách sẽ bị ẩn khỏi hệ thống nhưng vẫn lưu lịch sử mượn trả.',
         confirmText: 'Xóa sách',
         cancelText: 'Hủy bỏ',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#dc3545'
     });
 
     if (confirmed) {
@@ -449,22 +446,3 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-100 { background-color: #f1f5f9; }
-.bg-slate-900 { background-color: #0f172a; }
-
-.border-slate-200 { border-color: #e2e8f0 !important; }
-
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
-
-.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
-.shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
-
-.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-
-.hover-bg-teal-50:hover { background-color: #f0fdf4 !important; }
-.hover-bg-red-50:hover { background-color: #fef2f2 !important; }
-.hover-bg-emerald-50:hover { background-color: #ecfdf5 !important; }
-</style>
