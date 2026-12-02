@@ -8,87 +8,67 @@
     </div>
 
     <!-- Quick Stats Cards (Click to filter) -->
-    <div class="row g-3 mb-4 flex-nowrap overflow-x-auto pb-2">
-      <!-- Total -->
-      <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
-        <div 
-          class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-all': selectedFilter === 'ALL' }"
-          @click="selectedFilter = 'ALL'"
-        >
-          <div class="icon-box bg-light text-secondary">
-            <i class="bi bi-journals"></i>
-          </div>
-          <div>
-            <span class="stat-label">Tất cả đơn</span>
-            <h4 class="stat-value mb-0">{{ stats.total }}</h4>
-          </div>
-        </div>
-      </div>
-      <!-- Waiting -->
-      <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
-        <div 
-          class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-warning': selectedFilter === 'CHO_DUYET' }"
-          @click="selectedFilter = 'CHO_DUYET'"
-        >
-          <div class="icon-box bg-warning-subtle text-warning">
-            <i class="bi bi-hourglass-split"></i>
-          </div>
-          <div>
-            <span class="stat-label text-warning">Chờ duyệt</span>
-            <h4 class="stat-value mb-0">{{ stats.waiting }}</h4>
-          </div>
-        </div>
-      </div>
-      <!-- Active -->
-      <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
-        <div 
-          class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-navy': selectedFilter === 'DANG_MUON' }"
-          @click="selectedFilter = 'DANG_MUON'"
-        >
-          <div class="icon-box bg-primary-subtle text-navy">
-            <i class="bi bi-book-half"></i>
-          </div>
-          <div>
-            <span class="stat-label text-navy">Đang mượn</span>
-            <h4 class="stat-value mb-0">{{ stats.active - stats.overdue }}</h4>
-          </div>
-        </div>
-      </div>
-      <!-- Overdue -->
-      <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
-        <div 
-          class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-danger': selectedFilter === 'QUA_HAN' }"
-          @click="selectedFilter = 'QUA_HAN'"
-        >
-          <div class="icon-box bg-danger-subtle text-danger">
-            <i class="bi bi-exclamation-triangle-fill"></i>
-          </div>
-          <div>
-            <span class="stat-label text-danger">Trễ hạn</span>
-            <h4 class="stat-value mb-0">{{ stats.overdue }}</h4>
-          </div>
-        </div>
-      </div>
-      <!-- Returned -->
-      <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
-        <div 
-          class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-success': selectedFilter === 'DA_TRA' }"
-          @click="selectedFilter = 'DA_TRA'"
-        >
-          <div class="icon-box bg-success-subtle text-success">
-            <i class="bi bi-check2-circle"></i>
-          </div>
-          <div>
-            <span class="stat-label text-success">Đã trả</span>
-            <h4 class="stat-value mb-0">{{ history.filter(p => p.trangThai === 'DA_TRA').length }}</h4>
-          </div>
-        </div>
-      </div>
+    <div class="stats-grid mb-4">
+      <button
+        type="button"
+        class="stat-card tone-slate"
+        :class="{ 'is-active': selectedFilter === 'ALL' }"
+        @click="selectedFilter = 'ALL'"
+      >
+        <span class="stat-icon"><i class="bi bi-journals"></i></span>
+        <span class="stat-copy">
+          <span class="stat-value">{{ stats.total }}</span>
+          <span class="stat-label">Tất cả đơn</span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="stat-card tone-amber"
+        :class="{ 'is-active': selectedFilter === 'CHO_DUYET' }"
+        @click="selectedFilter = 'CHO_DUYET'"
+      >
+        <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+        <span class="stat-copy">
+          <span class="stat-value">{{ stats.waiting }}</span>
+          <span class="stat-label">Chờ duyệt</span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="stat-card tone-navy"
+        :class="{ 'is-active': selectedFilter === 'DANG_MUON' }"
+        @click="selectedFilter = 'DANG_MUON'"
+      >
+        <span class="stat-icon"><i class="bi bi-book-half"></i></span>
+        <span class="stat-copy">
+          <span class="stat-value">{{ stats.active - stats.overdue }}</span>
+          <span class="stat-label">Đang mượn</span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="stat-card tone-red"
+        :class="{ 'is-active': selectedFilter === 'QUA_HAN' }"
+        @click="selectedFilter = 'QUA_HAN'"
+      >
+        <span class="stat-icon"><i class="bi bi-exclamation-triangle"></i></span>
+        <span class="stat-copy">
+          <span class="stat-value">{{ stats.overdue }}</span>
+          <span class="stat-label">Trễ hạn</span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="stat-card tone-green"
+        :class="{ 'is-active': selectedFilter === 'DA_TRA' }"
+        @click="selectedFilter = 'DA_TRA'"
+      >
+        <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
+        <span class="stat-copy">
+          <span class="stat-value">{{ history.filter(p => p.trangThai === 'DA_TRA').length }}</span>
+          <span class="stat-label">Đã trả</span>
+        </span>
+      </button>
     </div>
 
     <!-- Main Container -->
@@ -377,75 +357,96 @@ onMounted(() => {
   box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
 }
 
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
 .stat-card {
-  background: var(--surface);
+  --tone: #475569;
+  --tone-soft: rgba(71, 85, 105, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   cursor: pointer;
-  user-select: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
-.stat-card.active-all {
-  background: rgba(255, 255, 255, 1);
-  border-color: #64748b;
-  box-shadow: 0 8px 25px rgba(100, 116, 139, 0.1);
+.stat-card.is-active {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 8%, white);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--tone) 18%, transparent);
 }
 
-.stat-card.active-warning {
-  background: rgba(255, 255, 255, 1);
-  border-color: #f59e0b;
-  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.1);
-}
+.tone-slate { --tone: #475569; --tone-soft: rgba(71, 85, 105, 0.12); }
+.tone-amber { --tone: #d97706; --tone-soft: rgba(217, 119, 6, 0.14); }
+.tone-navy { --tone: var(--navy); --tone-soft: color-mix(in srgb, var(--navy) 12%, white); }
+.tone-red { --tone: #dc2626; --tone-soft: rgba(220, 38, 38, 0.12); }
+.tone-green { --tone: #059669; --tone-soft: rgba(5, 150, 105, 0.12); }
 
-.stat-card.active-navy {
-  background: #fff;
-  border-color: var(--navy);
-  box-shadow: 0 8px 25px rgba(26, 54, 93, 0.1);
-}
-
-.stat-card.active-danger {
-  background: rgba(255, 255, 255, 1);
-  border-color: #ef4444;
-  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.1);
-}
-
-.stat-card.active-success {
-  background: rgba(255, 255, 255, 1);
-  border-color: #10b981;
-  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.1);
-}
-
-.icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--tone-soft);
+  color: var(--tone);
   font-size: 18px;
   flex-shrink: 0;
 }
 
+.stat-card.is-active .stat-icon {
+  background: var(--tone);
+  color: #fff;
+}
+
+.stat-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .stat-label {
-  font-size: 10px;
-  font-weight: 700;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  display: block;
 }
 
 .stat-value {
+  font-size: 22px;
+  line-height: 1.1;
   font-weight: 800;
-  color: #1e293b;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 991.98px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .filter-btn {

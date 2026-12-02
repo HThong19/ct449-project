@@ -4,7 +4,7 @@
       <!-- Left Section: Logo Brand -->
       <router-link class="navbar-brand d-flex align-items-center fw-bold text-decoration-none" to="/" @click="closeMenu">
         <span class="brand-mark rounded-circle text-white d-flex align-items-center justify-content-center shadow-sm me-2">
-          <i class="bi bi-book-half"></i>
+          <i class="bi bi-yelp"></i>
           <span class="brand-dot"></span>
         </span>
         <span class="fw-bold tracking-tight text-navy">Thư Viện Online</span>

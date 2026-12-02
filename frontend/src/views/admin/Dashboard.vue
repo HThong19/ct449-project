@@ -42,68 +42,40 @@
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="card rounded-3 bg-white h-100">
-          <div class="card-body p-4 d-flex align-items-center justify-content-between">
-            <div>
-              <span class="text-muted fw-semibold" style="font-size: 13px;">Tổng Độc Giả</span>
-              <h3 class="fw-bold mb-1 mt-1">{{ stats.tongDocGia }}</h3>
-              <div class="d-flex align-items-center gap-1 text-muted small">
-                <i class="bi bi-check-circle-fill"></i> Thành viên hệ thống
-              </div>
-            </div>
-            <div class="rounded-3 bg-navy-subtle text-navy d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
-              <i class="bi bi-people-fill fs-3"></i>
-            </div>
+          <div class="card-body stat-body">
+            <span class="stat-label">Tổng Độc Giả</span>
+            <h3 class="stat-number">{{ stats.tongDocGia }}</h3>
+            <span class="stat-note">Thành viên hệ thống</span>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="card rounded-3 bg-white h-100">
-          <div class="card-body p-4 d-flex align-items-center justify-content-between">
-            <div>
-              <span class="text-muted fw-semibold" style="font-size: 13px;">Sách Trong Kho</span>
-              <h3 class="fw-bold mb-1 mt-1">{{ stats.tongSach }}</h3>
-              <div class="d-flex align-items-center gap-1 text-muted small">
-                <i class="bi bi-journal-check"></i> Số lượng sách sẵn sàng
-              </div>
-            </div>
-            <div class="rounded-3 bg-navy-subtle text-navy d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
-              <i class="bi bi-book-fill fs-3"></i>
-            </div>
+          <div class="card-body stat-body">
+            <span class="stat-label">Sách Trong Kho</span>
+            <h3 class="stat-number">{{ stats.tongSach }}</h3>
+            <span class="stat-note">Số lượng sách sẵn sàng</span>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="card rounded-3 bg-white h-100">
-          <div class="card-body p-4 d-flex align-items-center justify-content-between">
-            <div>
-              <span class="text-muted fw-semibold" style="font-size: 13px;">Lượt Mượn (Kỳ Này)</span>
-              <h3 class="fw-bold mb-1 mt-1">{{ stats.soLuotMuon }}</h3>
-              <div class="d-flex align-items-center gap-1 text-muted small">
-                <i class="bi bi-arrow-repeat"></i> Phiếu lưu hành
-              </div>
-            </div>
-            <div class="rounded-3 bg-navy-subtle text-navy d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
-              <i class="bi bi-bookmark-star-fill fs-3"></i>
-            </div>
+          <div class="card-body stat-body">
+            <span class="stat-label">Lượt Mượn (Kỳ Này)</span>
+            <h3 class="stat-number">{{ stats.soLuotMuon }}</h3>
+            <span class="stat-note">Phiếu lưu hành</span>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-sm-6 col-xl-3">
         <div class="card rounded-3 bg-white h-100">
-          <div class="card-body p-4 d-flex align-items-center justify-content-between">
-            <div>
-              <span class="text-muted fw-semibold" style="font-size: 13px;">Doanh Thu Phạt Trễ</span>
-              <h3 class="fw-bold mb-1 mt-1 text-gold">{{ formatCurrency(stats.tongDoanhThu) }}</h3>
-              <div class="d-flex align-items-center gap-1 text-muted small">
-                <i class="bi bi-shield-check"></i> Tiền phạt trễ hạn
-              </div>
-            </div>
-            <div class="rounded-3 bg-gold-subtle text-gold d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
-              <i class="bi bi-cash-stack fs-3"></i>
-            </div>
+          <div class="card-body stat-body">
+            <span class="stat-label">Doanh Thu Phạt Trễ</span>
+            <h3 class="stat-number text-gold">{{ formatCurrency(stats.tongDoanhThu) }}</h3>
+            <span class="stat-note">Tiền phạt trễ hạn</span>
           </div>
         </div>
       </div>
@@ -120,8 +92,11 @@
               <h6 class="fw-bold mb-0">Biểu Đồ Lượt Mượn Theo Ngày</h6>
             </div>
           </div>
-          <div class="card-body p-4">
-            <Bar v-if="chartData.labels?.length > 0" :data="chartData" :options="chartOptions" style="max-height: 280px;" />
+          <div class="card-body p-4 pt-3">
+            <p v-if="chartHint" class="chart-hint">{{ chartHint }}</p>
+            <div v-if="chartData.labels?.length > 0" class="chart-frame">
+              <Bar :data="chartData" :options="chartOptions" />
+            </div>
             <div v-else class="text-center text-muted py-5 my-3 border rounded-3 bg-page">
               <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
               Không có dữ liệu mượn sách phát sinh trong khoảng thời gian này.
@@ -218,22 +193,122 @@ const filter = ref({
 });
 
 const chartData = ref({ labels: [], datasets: [] });
-const chartOptions = ref({
+const chartHint = ref('');
+const tooltipLabels = ref([]);
+
+const toDateKey = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const parseDateKey = (key) => {
+  const [year, month, day] = key.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
+
+const shortDate = (key) => {
+  const [, month, day] = key.split('-');
+  return `${day}/${month}`;
+};
+
+const fullDate = (key) => {
+  const [year, month, day] = key.split('-');
+  return `${day}/${month}/${year}`;
+};
+
+const startOfWeek = (date) => {
+  const copy = new Date(date);
+  const weekday = copy.getDay();
+  const shift = weekday === 0 ? -6 : 1 - weekday;
+  copy.setDate(copy.getDate() + shift);
+  return copy;
+};
+
+const buildBorrowSeries = (dataMap, startDate, endDate) => {
+  const days = [];
+  for (let cursor = new Date(startDate); cursor <= endDate; cursor.setDate(cursor.getDate() + 1)) {
+    days.push(toDateKey(cursor));
+  }
+
+  if (days.length <= 31) {
+    return {
+      labels: days.map(shortDate),
+      tooltips: days.map(fullDate),
+      counts: days.map((day) => dataMap[day] || 0),
+      hint: 'Mỗi cột là một ngày. Cột vàng là ngày có nhiều lượt mượn nhất.'
+    };
+  }
+
+  const buckets = [];
+  days.forEach((day) => {
+    const weekKey = toDateKey(startOfWeek(parseDateKey(day)));
+    const current = buckets[buckets.length - 1];
+    if (!current || current.key !== weekKey) {
+      buckets.push({ key: weekKey, start: day, end: day, count: dataMap[day] || 0 });
+      return;
+    }
+    current.end = day;
+    current.count += dataMap[day] || 0;
+  });
+
+  return {
+    labels: buckets.map((bucket) => shortDate(bucket.start)),
+    tooltips: buckets.map((bucket) => `${fullDate(bucket.start)} – ${fullDate(bucket.end)}`),
+    counts: buckets.map((bucket) => bucket.count),
+    hint: 'Mỗi cột là một tuần. Cột vàng là tuần có nhiều lượt mượn nhất.'
+  };
+};
+
+const chartOptions = {
   responsive: true,
   maintainAspectRatio: false,
-  plugins: { legend: { display: false } },
+  interaction: { mode: 'index', intersect: false },
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#0f172a',
+      titleColor: '#e2e8f0',
+      bodyColor: '#ffffff',
+      titleFont: { size: 12, weight: 600 },
+      bodyFont: { size: 13, weight: 700 },
+      padding: 12,
+      cornerRadius: 10,
+      displayColors: false,
+      callbacks: {
+        title: (items) => tooltipLabels.value[items[0].dataIndex] || items[0].label,
+        label: (item) => `${item.parsed.y} lượt mượn`
+      }
+    }
+  },
   scales: {
     y: {
       beginAtZero: true,
-      ticks: { stepSize: 1, color: '#5c6773' },
-      grid: { color: '#e2e8f0' }
+      grace: '15%',
+      ticks: {
+        color: '#94a3b8',
+        precision: 0,
+        font: { size: 11, weight: 600 },
+        padding: 8
+      },
+      grid: { color: '#eef2f6' },
+      border: { display: false }
     },
     x: {
-      ticks: { color: '#5c6773' },
-      grid: { display: false }
+      ticks: {
+        color: '#64748b',
+        maxRotation: 0,
+        autoSkip: true,
+        maxTicksLimit: 8,
+        font: { size: 11, weight: 600 },
+        padding: 6
+      },
+      grid: { display: false },
+      border: { display: false }
     }
   }
-});
+};
 
 const formatCurrency = (val) => {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val || 0);
@@ -275,34 +350,35 @@ const fetchStats = async () => {
     };
 
     if (stats.value.chartData && stats.value.chartData.length > 0) {
-      const startDateStr = filter.value.fromDate || stats.value.chartData[0]._id;
-      const endDateStr = filter.value.toDate || new Date().toISOString().split('T')[0];
-
-      const startDate = new Date(startDateStr);
-      const endDate = new Date(endDateStr);
-
-      const allDates = [];
+      const startDate = parseDateKey(filter.value.fromDate || stats.value.chartData[0]._id);
+      const endDate = parseDateKey(filter.value.toDate || toDateKey(new Date()));
       const dataMap = {};
 
       stats.value.chartData.forEach(item => {
         dataMap[item._id] = item.count;
       });
 
-      for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
-        const dateStr = d.toISOString().split('T')[0];
-        allDates.push(dateStr);
-      }
-
+      const series = buildBorrowSeries(dataMap, startDate, endDate);
+      const peak = Math.max(0, ...series.counts);
+      tooltipLabels.value = series.tooltips;
+      chartHint.value = series.hint;
       chartData.value = {
-        labels: allDates,
+        labels: series.labels,
         datasets: [{
-          label: 'Số lượt mượn',
-          backgroundColor: '#1a365d',
-          borderRadius: 4,
-          data: allDates.map(date => dataMap[date] || 0)
+          label: 'Lượt mượn',
+          data: series.counts,
+          backgroundColor: series.counts.map((count) => (count > 0 && count === peak ? '#b8860b' : '#1a365d')),
+          hoverBackgroundColor: series.counts.map((count) => (count > 0 && count === peak ? '#9a7020' : '#27497a')),
+          borderRadius: 8,
+          borderSkipped: false,
+          maxBarThickness: 28,
+          categoryPercentage: 0.72,
+          barPercentage: 0.86
         }]
       };
     } else {
+      tooltipLabels.value = [];
+      chartHint.value = '';
       chartData.value = { labels: [], datasets: [] };
     }
   } catch (error) {
@@ -319,6 +395,38 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.stat-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 1rem 1.15rem;
+}
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+.stat-number {
+  margin: 2px 0 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.stat-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.chart-hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+.chart-frame {
+  height: 300px;
+}
 .rank-gold { background-color: #b8860b; color: #fff; }
 .rank-silver { background-color: #8b95a3; color: #fff; }
 .rank-bronze { background-color: #a98467; color: #fff; }

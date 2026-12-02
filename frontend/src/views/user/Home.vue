@@ -1,8 +1,8 @@
 <template>
   <div class="home-page pb-5">
     <!-- LARGE SCREEN-WIDE HERO BANNER -->
-    <div class="row align-items-center text-white rounded-3 p-5 shadow-sm overflow-hidden position-relative mb-5 hero-banner">
-      <div class="col-12 col-md-8 position-relative" style="z-index: 2;">
+    <div class="row align-items-center text-white rounded-3 p-5 shadow-sm overflow-hidden position-relative mb-5 hero-banner" :style="{ '--banner-image': `url(${bannerBooks})` }">
+      <div class="col-12 position-relative" style="z-index: 2;">
         <span v-if="authStore.isAuthenticated" class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 mb-4 d-inline-flex align-items-center gap-2">
           <span class="spinner-grow spinner-grow-sm" style="width: 8px; height: 8px;" role="status"></span>
           Chào mừng trở lại, {{ authStore.user?.ten || authStore.user?.hoTenNV }}! 👋
@@ -12,10 +12,10 @@
         </span>
 
         <h1 class="display-4 fw-black text-white mb-3">
-          TRI THỨC VÔ TẬN
+          MỞ CỬA TRI THỨC
         </h1>
         <p class="lead text-light opacity-75 mb-4" style="max-width: 550px; font-size: 15px; line-height: 1.6;">
-          Khám phá và mượn hàng ngàn đầu sách trực tuyến 24/7. Trải nghiệm học tập và nghiên cứu dễ dàng hơn bao giờ hết cùng thư viện của chúng tôi.
+          Hệ thống quản lý mượn sách trực tuyến hiện đại, giúp tra cứu đầu sách nhanh chóng, theo dõi thời hạn mượn trả chính xác và tối ưu hóa quy trình vận hành thư viện.
         </p>
 
         <div class="d-flex gap-3">
@@ -25,60 +25,6 @@
           <router-link v-if="authStore.isAuthenticated" to="/history" class="btn btn-outline-light px-4 py-3 fw-bold d-flex align-items-center gap-2" style="font-size: 13px;">
             <i class="bi bi-clock-history"></i> Lịch sử mượn
           </router-link>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-4 d-none d-md-flex align-items-center justify-content-center position-relative" style="z-index: 2;">
-        <div class="banner-side-card rounded-3 p-4 text-center text-white" @mousemove="handleMouseMove">
-          <div class="icon-wrapper rounded-3 d-flex align-items-center justify-content-center mx-auto mb-3 text-white">
-            <i class="bi bi-book-half fs-2"></i>
-          </div>
-          <h4 class="fw-bold tracking-wider mb-0 card-title-text">LibVie</h4>
-          <span class="card-subtitle-text mt-1 d-block">ĐỌC SÁCH TIỆN LỢI</span>
-          <hr class="card-divider my-3">
-          <div class="row g-2 small">
-            <div class="col-6 text-center border-end border-white border-opacity-10">
-              <span class="d-block fw-bold stat-value">24/7</span>
-              <span class="stat-label">Mở cửa</span>
-            </div>
-            <div class="col-6 text-center">
-              <span class="d-block fw-bold stat-value">Miễn phí</span>
-              <span class="stat-label">Thành viên</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- READER BENEFITS SECTION -->
-    <div class="mb-5 py-2">
-      <div class="text-center mb-4">
-        <h3 class="fw-bold text-dark mt-1">Trải nghiệm dịch vụ mượn sách tối ưu</h3>
-      </div>
-      <div class="row g-4">
-        <div class="col-12 col-md-4">
-          <div class="card h-100 border shadow-sm p-4 text-center hover-lift bg-white">
-            <div class="rounded-circle benefit-icon d-flex align-items-center justify-content-center mx-auto mb-3">
-              <i class="bi bi-clock-fill fs-2"></i>
-            </div>
-            <h5 class="fw-bold text-dark mb-2" style="font-size: 15px;">Truy Cập 24/7</h5>
-          </div>
-        </div>
-        <div class="col-12 col-md-4">
-          <div class="card h-100 border shadow-sm p-4 text-center hover-lift bg-white">
-            <div class="rounded-circle benefit-icon d-flex align-items-center justify-content-center mx-auto mb-3">
-              <i class="bi bi-bookmark-star-fill fs-2"></i>
-            </div>
-            <h5 class="fw-bold text-dark mb-2" style="font-size: 15px;">Quản Lý Trực Quan</h5>
-          </div>
-        </div>
-        <div class="col-12 col-md-4">
-          <div class="card h-100 border shadow-sm p-4 text-center hover-lift bg-white">
-            <div class="rounded-circle benefit-icon d-flex align-items-center justify-content-center mx-auto mb-3">
-              <i class="bi bi-shield-fill-check fs-2"></i>
-            </div>
-            <h5 class="fw-bold text-dark mb-2" style="font-size: 15px;">Mượn Nhiều Hơn</h5>
-          </div>
         </div>
       </div>
     </div>
@@ -153,6 +99,7 @@ import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../store/auth.store';
 import api from '../../services/api';
+import bannerBooks from '../../assets/banner-books.jpg';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -197,15 +144,6 @@ const handleImageError = (e) => {
     e.target.onerror = null; 
 };
 
-const handleMouseMove = (e) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-};
-
 onMounted(() => {
     fetchRecentBooks();
 });
@@ -214,6 +152,11 @@ onMounted(() => {
 <style scoped>
 .hero-banner {
   background-color: var(--navy);
+  background-image:
+    linear-gradient(90deg, rgba(8, 18, 40, 0.82) 0%, rgba(8, 18, 40, 0.58) 46%, rgba(8, 18, 40, 0.28) 100%),
+    var(--banner-image);
+  background-size: cover;
+  background-position: center;
 }
 .hover-text-navy:hover {
   color: var(--navy) !important;
@@ -227,46 +170,9 @@ onMounted(() => {
 .fw-black {
   font-weight: 900;
 }
-.benefit-icon {
-  width: 72px;
-  height: 72px;
-  background-color: var(--bs-primary-bg-subtle);
-  color: var(--navy);
-}
 .price-badge {
   background-color: var(--bs-primary-bg-subtle);
   color: var(--navy);
   font-size: 11px;
-}
-.banner-side-card {
-  width: 260px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-.icon-wrapper {
-  width: 60px;
-  height: 60px;
-  background-color: var(--gold);
-}
-.card-title-text {
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-}
-.card-subtitle-text {
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-}
-.card-divider {
-  border-color: rgba(255, 255, 255, 0.16) !important;
-}
-.stat-value {
-  color: #ffffff;
-  font-size: 12px;
-}
-.stat-label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 10px;
 }
 </style>
