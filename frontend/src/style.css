@@ -1,8 +1,44 @@
 :root {
-  --primary-start: #0d9488;
-  --primary-end: #3b82f6;
-  --accent: #0d9488;
-  --accent-dark: #0f766e;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --text-muted: #5c6773;
+  --border: #e2e8f0;
+  --navy: #1a365d;
+  --navy-dark: #12243f;
+  --gold: #b8860b;
+
+  /* Tên cũ, trỏ tạm về navy cho đến khi các trang bỏ class teal */
+  --primary-start: var(--navy);
+  --primary-end: var(--navy);
+  --accent: var(--navy);
+  --accent-dark: var(--navy-dark);
+
+  --bs-primary: var(--navy);
+  --bs-primary-rgb: 26, 54, 93;
+  --bs-primary-text-emphasis: var(--navy-dark);
+  --bs-primary-bg-subtle: #e8eef5;
+  --bs-primary-border-subtle: #c5d0e0;
+  --bs-link-color: var(--navy);
+  --bs-link-color-rgb: 26, 54, 93;
+  --bs-link-hover-color: var(--navy-dark);
+  --bs-link-hover-color-rgb: 18, 36, 63;
+  --bs-focus-ring-color: rgba(26, 54, 93, 0.25);
+
+  --bs-body-font-family: 'Be Vietnam Pro', 'Poppins', sans-serif;
+  --bs-body-color: var(--text);
+  --bs-body-color-rgb: 28, 36, 48;
+  --bs-body-bg: var(--page);
+  --bs-body-bg-rgb: 244, 246, 248;
+  --bs-secondary-color: var(--text-muted);
+  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color-rgb: 28, 36, 48;
+  --bs-heading-color: var(--text);
+  --bs-border-color: var(--border);
+
+  --bs-border-radius: 8px;
+  --bs-border-radius-sm: 8px;
+  --bs-border-radius-lg: 8px;
 }
 
 /* Theme variables and Animations */
@@ -43,8 +79,8 @@
 }
 .hover-lift:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08) !important;
-  border-color: rgba(13, 148, 136, 0.3) !important;
+  box-shadow: 0 12px 24px rgba(28, 36, 48, 0.08) !important;
+  border-color: rgba(26, 54, 93, 0.3) !important;
 }
 
 /* Glassmorphism utility */
@@ -56,7 +92,7 @@
 }
 
 .hero-gradient {
-  background-color: #0f172a;
+  background-color: var(--navy);
 }
 
 .text-gradient {
@@ -66,7 +102,8 @@
 html,
 body {
   font-family: 'Be Vietnam Pro', 'Poppins', sans-serif;
-  background-color: #f1f5f9 !important;
+  background-color: var(--page) !important;
+  color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -80,36 +117,127 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(13, 148, 136, 0.2);
+  background: rgba(26, 54, 93, 0.2);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(13, 148, 136, 0.4);
+  background: rgba(26, 54, 93, 0.4);
 }
 
-/* SweetAlert2 Light Quartz Customization & Toasts */
+/* Nút, card, bảng, badge — lớp Bootstrap ăn theo token */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--navy-dark);
+  --bs-btn-hover-border-color: var(--navy-dark);
+  --bs-btn-focus-shadow-rgb: 26, 54, 93;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--navy-dark);
+  --bs-btn-active-border-color: var(--navy-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--navy);
+  --bs-btn-disabled-border-color: var(--navy);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--navy);
+  --bs-btn-hover-border-color: var(--navy);
+  --bs-btn-focus-shadow-rgb: 26, 54, 93;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--navy-dark);
+  --bs-btn-active-border-color: var(--navy-dark);
+  --bs-btn-disabled-color: var(--navy);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--navy);
+}
+
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--border);
+  --bs-card-cap-bg: var(--page);
+  --bs-card-color: var(--text);
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
+}
+
+.table {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-color: var(--text);
+  --bs-table-hover-bg: rgba(26, 54, 93, 0.05);
+}
+
+.table > thead > tr > * {
+  background-color: var(--page);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.badge {
+  --bs-badge-font-weight: 600;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--surface);
+  --bs-dropdown-border-color: var(--border);
+  --bs-dropdown-link-color: var(--text);
+  --bs-dropdown-link-hover-bg: var(--page);
+  --bs-dropdown-link-hover-color: var(--navy);
+  --bs-dropdown-link-active-bg: var(--navy);
+  --bs-dropdown-link-active-color: #fff;
+}
+
+.modal-content {
+  --bs-modal-bg: var(--surface);
+  --bs-modal-color: var(--text);
+  --bs-modal-border-color: var(--border);
+}
+
+/* Class teal cũ: màu navy, không ép bo góc để rounded-pill còn nguyên */
+.text-teal { color: var(--navy); }
+.bg-teal { background-color: var(--navy); }
+.border-teal { border-color: var(--navy); }
+.bg-teal-subtle { background-color: var(--bs-primary-bg-subtle); }
+.border-teal-subtle { border-color: var(--bs-primary-border-subtle); }
+.btn-teal-gradient {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.btn-teal-gradient:hover {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #fff;
+}
+
+/* SweetAlert2 */
 .swal2-container {
   backdrop-filter: blur(6px) !important;
   -webkit-backdrop-filter: blur(6px) !important;
-  background: rgba(15, 23, 42, 0.45) !important;
+  background: rgba(18, 36, 63, 0.45) !important;
 }
 
 .swal2-popup {
-  background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 20px !important;
-  color: #0f172a !important;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  color: var(--text) !important;
+  box-shadow: 0 25px 50px -12px rgba(28, 36, 48, 0.25) !important;
   padding: 1.5rem !important;
 }
 
 /* Custom Toast Popup Styles */
 .swal2-container.swal2-top-end .swal2-popup.custom-toast-popup,
 .swal2-popup.swal2-toast {
-  background: #ffffff !important; /* Đổi thành màu trắng trơn hoàn toàn (không còn phần mờ/trong suốt) */
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px -5px rgba(28, 36, 48, 0.08) !important;
   padding: 8px 14px 8px 10px !important;
   display: flex !important;
   flex-direction: row !important;
@@ -122,90 +250,90 @@ body {
 }
 
 .swal2-container {
-  z-index: 1060 !important; /* Đảm bảo nổi lên trên tất cả mọi thứ */
+  z-index: 1060 !important;
 }
 
-/* Chỉ áp dụng không che tương tác chuột và không nền mờ đối với container chứa Toast ở góc trên bên phải */
 .swal2-container.swal2-top-end {
-  top: 85px !important; /* Đặt ngay dưới header (header thường cao ~85px) */
+  top: 85px !important;
   right: 20px !important;
-  pointer-events: none !important; 
+  pointer-events: none !important;
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 .swal2-container.swal2-top-end .swal2-popup {
-  pointer-events: auto !important; /* Cho phép tương tác (hover, click tắt) trên toast */
+  pointer-events: auto !important;
 }
 
 .swal2-timer-progress-bar,
 .custom-toast-progress-bar {
-  display: none !important; /* Hoàn toàn ẩn thanh progress bar chạy */
+  display: none !important;
 }
 
 .swal2-popup.swal2-toast .swal2-title,
 .swal2-container.swal2-top-end .swal2-title,
 .custom-toast-title {
-  color: #374151 !important;
+  color: var(--text) !important;
   font-family: 'Be Vietnam Pro', 'Poppins', sans-serif !important;
   font-weight: 600 !important;
   font-size: 13px !important;
   margin: 0 !important;
   padding: 0 !important;
   line-height: 1.3 !important;
-  white-space: nowrap !important; /* Không cho xuống dòng đối với toast */
+  white-space: nowrap !important;
 }
 
 .swal2-popup.swal2-toast .swal2-html-container,
 .swal2-container.swal2-top-end .swal2-html-container {
-  display: none !important; /* Ẩn thẻ html-container phụ đối với Toast để tránh dư dòng */
+  display: none !important;
 }
 
-/* Custom Notification Buttons */
 .swal2-confirm,
 .btn-teal {
-  background-color: #0d9488 !important;
-  border-color: #0d9488 !important;
+  background-color: var(--navy) !important;
+  border-color: var(--navy) !important;
   color: #ffffff !important;
-  border-radius: 50px !important;
   font-weight: 600 !important;
-  padding: 8px 22px !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.swal2-confirm:not(.rounded-pill) {
+  border-radius: 8px !important;
 }
 .swal2-confirm:hover,
 .btn-teal:hover {
-  background-color: #0f766e !important;
-  border-color: #0f766e !important;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3) !important;
+  background-color: var(--navy-dark) !important;
+  border-color: var(--navy-dark) !important;
+  box-shadow: 0 4px 12px rgba(26, 54, 93, 0.25) !important;
 }
 
 .swal2-cancel,
 .btn-slate {
-  background-color: #f1f5f9 !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #334155 !important;
-  border-radius: 50px !important;
+  background-color: var(--surface) !important;
+  border: 1px solid var(--navy) !important;
+  color: var(--navy) !important;
   font-weight: 600 !important;
-  padding: 8px 22px !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+.swal2-cancel:not(.rounded-pill) {
+  border-radius: 8px !important;
 }
 .swal2-cancel:hover,
 .btn-slate:hover {
-  background-color: #e2e8f0 !important;
-  color: #0f172a !important;
+  background-color: var(--page) !important;
+  color: var(--navy-dark) !important;
 }
 
-/* Custom Notification Card Banner Utility */
 .notification-banner {
-  border-radius: 16px;
-  border-left: 4px solid #0d9488;
-  background-color: #f0fdfa;
+  border-radius: 8px;
+  border-left: 4px solid var(--navy);
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--text);
   padding: 12px 16px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.06);
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
 }
 
 .notification-banner-warning {
@@ -218,8 +346,6 @@ body {
   background-color: #fef2f2;
 }
 
-/* Global rule to disable link underlines */
 a {
   text-decoration: none !important;
 }
-
