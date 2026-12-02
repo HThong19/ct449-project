@@ -12,21 +12,21 @@
       <!-- Title -->
       <h5 class="fw-black text-dark mb-0 d-flex align-items-center gap-2">
         <span class="icon-badge">
-          <i class="bi bi-bag-heart-fill text-teal fs-6"></i>
+          <i class="bi bi-bag-heart-fill text-navy fs-6"></i>
         </span>
         Giỏ Sách
-        <span v-if="cartStore.totalItems > 0" class="badge bg-teal-soft text-teal rounded-pill ms-1" style="font-size: 11px; font-weight: 700;">
+        <span v-if="cartStore.totalItems > 0" class="badge bg-primary-subtle text-navy ms-1" style="font-size: 11px; font-weight: 700;">
           {{ cartStore.totalItems }}
         </span>
       </h5>
 
       <!-- Action Buttons -->
       <div class="d-flex align-items-center gap-2">
-        <router-link to="/books" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold d-flex align-items-center gap-1 border" style="font-size: 12px;">
+        <router-link to="/books" class="btn btn-outline-primary btn-sm px-3 fw-semibold d-flex align-items-center gap-1" style="font-size: 12px;">
           <i class="bi bi-arrow-left"></i> Tủ sách
         </router-link>
         <button v-if="cartStore.totalItems > 0"
-          class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold d-flex align-items-center gap-1"
+          class="btn btn-outline-danger btn-sm px-3 fw-semibold d-flex align-items-center gap-1"
           style="font-size: 12px;"
           @click="clearCart">
           <i class="bi bi-trash3"></i> Xóa tất cả
@@ -40,7 +40,7 @@
         <i class="bi bi-bag-x text-muted" style="font-size: 36px;"></i>
       </div>
       <h5 class="fw-bold text-dark mb-2">Giỏ sách đang trống</h5>
-      <router-link to="/books" class="btn btn-teal-gradient rounded-pill px-5 py-2 fw-bold text-white no-underline shadow-sm" style="font-size: 13px;">
+      <router-link to="/books" class="btn btn-primary px-5 py-2 fw-bold no-underline shadow-sm" style="font-size: 13px;">
         <i class="bi bi-book me-1"></i> Khám phá tủ sách ngay
       </router-link>
     </div>
@@ -49,7 +49,7 @@
     <div v-else class="row g-4 align-items-start">
       <!-- Left Column: Book list -->
       <div class="col-12 col-lg-8">
-        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="card border shadow-sm bg-white overflow-hidden">
           <div class="px-4 py-3 border-bottom bg-light d-flex justify-content-between align-items-center">
             <span class="text-muted fw-semibold" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Danh sách sách đã chọn</span>
             <span class="text-muted" style="font-size: 12px;">{{ cartStore.totalItems }} cuốn</span>
@@ -67,7 +67,7 @@
                      @error="handleImageError"
                      @click="$router.push(`/books/${book._id}`)">
                 <div class="text-start min-w-0 flex-grow-1">
-                  <h6 class="fw-bold text-dark mb-1 text-truncate hover-text-teal cursor-pointer"
+                  <h6 class="fw-bold text-dark mb-1 text-truncate hover-text-navy cursor-pointer"
                       style="font-size: 14px;"
                       @click="$router.push(`/books/${book._id}`)">
                     {{ book.tenSach }}
@@ -76,19 +76,19 @@
                     <i class="bi bi-pen me-1"></i>{{ book.tacGia }}
                   </div>
                   <span class="badge bg-light text-dark border border-light-subtle rounded-2" style="font-size: 10px; padding: 3px 7px;">
-                    <i class="bi bi-building me-1 text-teal"></i>{{ book.maNXB?.tenNXB || 'N/A' }}
+                    <i class="bi bi-building me-1 text-navy"></i>{{ book.maNXB?.tenNXB || 'N/A' }}
                   </span>
                 </div>
               </div>
 
               <!-- Quantity & Remove -->
               <div class="d-flex align-items-center gap-2 ms-auto ms-sm-0">
-                <div class="qty-control d-flex align-items-center bg-light border border-light-subtle rounded-pill p-1 gap-1">
-                  <button class="qty-btn d-flex align-items-center justify-content-center rounded-circle fw-bold text-teal"
+                <div class="qty-control d-flex align-items-center bg-light border border-light-subtle rounded-3 p-1 gap-1">
+                  <button class="qty-btn d-flex align-items-center justify-content-center rounded-circle fw-bold text-navy"
                           @click="cartStore.decreaseQuantity(book._id)">−</button>
                   <span class="fw-bold text-dark" style="font-size: 12px; min-width: 22px; text-align: center;">{{ book.soLuongMuon }}</span>
                   <button class="qty-btn d-flex align-items-center justify-content-center rounded-circle fw-bold"
-                          :class="isAtMax(book) ? 'text-muted qty-btn-disabled' : 'text-teal'"
+                          :class="isAtMax(book) ? 'text-muted qty-btn-disabled' : 'text-navy'"
                           @click="increaseQuantity(book)">+</button>
                 </div>
                 <button class="remove-btn d-flex align-items-center justify-content-center rounded-circle border-0"
@@ -104,7 +104,7 @@
 
       <!-- Right Column: Summary -->
       <div class="col-12 col-lg-4 sticky-top" style="top: 90px; z-index: 10;">
-        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="card border shadow-sm bg-white overflow-hidden">
           <div class="px-4 py-3 border-bottom bg-light">
             <span class="text-muted fw-semibold" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">Thông Tin Mượn Sách</span>
           </div>
@@ -114,14 +114,14 @@
               <span class="fw-bold text-dark">{{ cartStore.totalItems }} <span class="text-muted small" style="font-weight: normal; font-size: 12px;">cuốn</span></span>
             </div>
 
-            <div class="p-3 bg-teal-soft-subtle border border-teal-subtle rounded-3 mb-4 d-flex gap-2 align-items-start">
-              <i class="bi bi-info-circle-fill text-teal mt-0.5" style="font-size: 13px; flex-shrink: 0;"></i>
+            <div class="p-3 bg-primary-subtle border rounded-3 mb-4 d-flex gap-2 align-items-start">
+              <i class="bi bi-info-circle-fill text-navy mt-0.5" style="font-size: 13px; flex-shrink: 0;"></i>
               <span class="text-muted" style="font-size: 11px; line-height: 1.5;">
                 Bạn có thể mượn tối đa các cuốn sách này trong vòng <strong>{{ settings.soNgayMuonToiDa || 14 }} ngày</strong>. Vui lòng trả đúng hạn.
               </span>
             </div>
 
-            <button class="btn btn-teal-gradient rounded-3 w-100 py-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 text-white border-0 hover-lift"
+            <button class="btn btn-primary w-100 py-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 hover-lift"
                     style="font-size: 13px;"
                     :disabled="cartStore.totalItems === 0 || isSubmitting"
                     @click="submitBorrowRequest">
@@ -255,31 +255,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.text-teal { color: #0d9488 !important; }
-.hover-text-teal:hover { color: #0d9488 !important; }
-
-.bg-teal-soft { background-color: rgba(13, 148, 136, 0.1) !important; }
-.bg-teal-soft-subtle { background-color: rgba(13, 148, 136, 0.05) !important; }
-.border-teal-subtle { border-color: rgba(13, 148, 136, 0.2) !important; }
-
-.btn-teal-gradient {
-  background-color: #0d9488;
-  color: white;
-  transition: background-color 0.2s ease;
-}
-.btn-teal-gradient:hover {
-  background-color: #0f766e;
-  color: white;
-}
-.btn-teal-gradient:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+.hover-text-navy:hover { color: var(--navy) !important; }
 
 .icon-badge {
   width: 30px;
   height: 30px;
-  background: rgba(13, 148, 136, 0.1);
+  background: var(--bs-primary-bg-subtle);
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
@@ -315,12 +296,12 @@ onMounted(() => {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #0d9488;
+  color: var(--navy);
   line-height: 1;
   transition: background-color 0.2s;
 }
 .qty-btn:hover {
-  background-color: rgba(13, 148, 136, 0.12) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
 }
 .qty-btn-disabled {
   cursor: not-allowed;

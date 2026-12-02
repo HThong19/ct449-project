@@ -1,7 +1,7 @@
 <template>
   <div class="pt-0 pb-2">
     <!-- HORIZONTAL FILTER PANEL -->
-    <div class="card border-0 shadow-sm rounded-4 px-4 py-3 mb-4 bg-white">
+    <div class="card border shadow-sm px-4 py-3 mb-4 bg-white">
       <form @submit.prevent="handleSearch" class="row g-3 align-items-end">
         <!-- Keyword input -->
         <div class="col-12 col-md-5">
@@ -33,7 +33,7 @@
                 <button type="button" 
                         class="dropdown-item rounded-2 py-2 px-3 text-dark text-start" 
                         style="font-size: 13px; border: 0; background: transparent; width: 100%;"
-                        :class="{ 'bg-teal-subtle text-teal fw-bold': selectedPublisher === '' }"
+                        :class="{ 'bg-primary-subtle text-navy fw-bold': selectedPublisher === '' }"
                         @click="selectPublisher('')">
                   Tất cả NXB
                 </button>
@@ -42,7 +42,7 @@
                 <button type="button" 
                         class="dropdown-item rounded-2 py-2 px-3 text-dark text-start text-truncate" 
                         style="font-size: 13px; border: 0; background: transparent; width: 100%;"
-                        :class="{ 'bg-teal-subtle text-teal fw-bold': selectedPublisher === nxb._id }"
+                        :class="{ 'bg-primary-subtle text-navy fw-bold': selectedPublisher === nxb._id }"
                         :title="nxb.tenNXB"
                         @click="selectPublisher(nxb._id)">
                   {{ nxb.tenNXB }}
@@ -54,10 +54,10 @@
 
         <!-- Action buttons -->
         <div class="col-12 col-md-3 d-flex gap-2">
-          <button class="btn btn-teal-gradient rounded-3 py-2.5 fw-bold shadow-sm hover-lift text-white grow" style="font-size: 13px; height: 43px;" type="submit">
+          <button class="btn btn-primary py-2.5 fw-bold shadow-sm hover-lift grow" style="font-size: 13px; height: 43px;" type="submit">
             Tìm kiếm
           </button>
-          <button v-if="searchQuery || selectedPublisher" class="btn btn-outline-teal rounded-3 py-2 px-3 fw-bold hover-lift" style="font-size: 13px; height: 43px;" type="button" @click="clearFilters">
+          <button v-if="searchQuery || selectedPublisher" class="btn btn-outline-primary py-2 px-3 fw-bold hover-lift" style="font-size: 13px; height: 43px;" type="button" @click="clearFilters">
             <i class="bi bi-arrow-counterclockwise"></i>
           </button>
         </div>
@@ -69,7 +69,7 @@
       <div class="col-12">
         <!-- Loader component -->
         <div v-if="isLoading" class="text-center py-5 bg-white border-0 shadow-sm rounded-4">
-          <div class="spinner-border text-teal" style="width: 3rem; height: 3rem;" role="status">
+          <div class="spinner-border text-navy" style="width: 3rem; height: 3rem;" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
           <p class="mt-3 text-muted fw-semibold" style="font-size: 14px;">Đang truy xuất tủ sách...</p>
@@ -80,7 +80,7 @@
           <i class="bi bi-journal-x text-muted mb-3" style="font-size: 64px;"></i>
           <h4 class="fw-bold text-dark" style="font-size: 18px;">Không tìm thấy sách phù hợp</h4>
           <p class="text-muted mx-auto mb-4" style="max-width: 400px; font-size: 13px;">Vui lòng thử điều chỉnh lại từ khóa hoặc nhà xuất bản khác để có kết quả tốt hơn.</p>
-          <button v-if="searchQuery || selectedPublisher" class="btn btn-teal-gradient rounded-3 px-4 py-2.5 fw-bold hover-lift" style="font-size: 13px;" @click="clearFilters">
+          <button v-if="searchQuery || selectedPublisher" class="btn btn-primary px-4 py-2.5 fw-bold hover-lift" style="font-size: 13px;" @click="clearFilters">
             Xem tất cả sách hiện có
           </button>
         </div>
@@ -88,7 +88,7 @@
         <!-- Inventory Grid -->
         <div v-else class="row g-4">
           <div v-for="book in books" :key="book._id" class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift bg-white book-card d-flex flex-column">
+            <div class="card h-100 border shadow-sm overflow-hidden hover-lift bg-white book-card d-flex flex-column">
               <!-- Book Cover Image Box -->
               <div class="position-relative bg-light text-center p-3 d-flex align-items-center justify-content-center cursor-pointer overflow-hidden border-bottom border-light" 
                    style="height: 240px;"
@@ -110,10 +110,10 @@
               <!-- Card Details -->
               <div class="card-body p-4 d-flex flex-column align-items-start text-start grow">
                 <div class="text-uppercase tracking-wider text-muted mb-2 truncate-1" style="font-size: 9px; font-weight: 700;" :title="book.maNXB?.tenNXB">
-                  <i class="bi bi-building me-1 text-teal"></i> {{ book.maNXB?.tenNXB || 'N/A' }}
+                  <i class="bi bi-building me-1 text-navy"></i> {{ book.maNXB?.tenNXB || 'N/A' }}
                 </div>
                 
-                <h6 class="fw-bold text-dark mb-2 text-line-clamp-2 cursor-pointer hover-text-teal transition-colors" 
+                <h6 class="fw-bold text-dark mb-2 text-line-clamp-2 cursor-pointer hover-text-navy" 
                     style="font-size: 14px; line-height: 1.5; min-height: 42px;" 
                     :title="book.tenSach" 
                     @click="$router.push(`/books/${book._id}`)">
@@ -127,7 +127,7 @@
                 <!-- Metadata & Quantities -->
                 <div class="mt-auto w-100 d-flex justify-content-between align-items-center pt-3 border-top border-light">
                   <div class="d-flex flex-column align-items-start">
-                    <span class="fw-bold text-teal fs-5 mt-1">{{ formatCurrency(book.donGia) }}</span>
+                    <span class="fw-bold text-navy fs-5 mt-1">{{ formatCurrency(book.donGia) }}</span>
                   </div>
                   <span class="badge bg-light text-dark border border-light-subtle rounded-3 px-2 py-1.5" style="font-size: 11px;">
                     Kho: {{ book.soQuyenHienTai }}
@@ -137,7 +137,7 @@
 
               <!-- Action buttons -->
               <div v-if="!authStore.isAdmin" class="px-4 pb-4 pt-0 mt-auto">
-                <button class="btn btn-teal-gradient rounded-3 w-100 py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-1.5 hover-lift"
+                <button class="btn btn-primary w-100 py-2.5 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-1.5 hover-lift"
                   style="font-size: 12px;"
                   :disabled="book.soQuyenHienTai <= 0 || cartStore.totalItems >= maxBorrowBooks"
                   @click.stop="handleAddToCart(book)">
@@ -159,18 +159,18 @@
         <nav v-if="totalPages > 1 && !isLoading" class="mt-5 d-flex justify-content-center">
           <ul class="pagination pagination-sm shadow-sm border border-light-subtle rounded-3 bg-white p-1 gap-1">
             <li class="page-item" :class="{ 'disabled opacity-50': currentPage === 1 }">
-              <button class="page-link border-0 text-dark bg-transparent rounded-3 hover-text-teal px-3 py-2"
+              <button class="page-link border-0 text-dark bg-transparent rounded-3 hover-text-navy px-3 py-2"
                 style="font-weight: 600; font-size: 12px;"
                 @click="changePage(currentPage - 1)">Trước</button>
             </li>
             <li class="page-item" v-for="page in totalPages" :key="page">
               <button class="page-link border-0 rounded-3 px-3 py-2"
                 style="font-weight: 700; font-size: 12px;"
-                :class="page === currentPage ? 'bg-teal-gradient text-white shadow-sm' : 'text-dark bg-transparent hover-text-teal'"
+                :class="page === currentPage ? 'bg-navy text-white shadow-sm' : 'text-dark bg-transparent hover-text-navy'"
                 @click="changePage(page)">{{ page }}</button>
             </li>
             <li class="page-item" :class="{ 'disabled opacity-50': currentPage === totalPages }">
-              <button class="page-link border-0 text-dark bg-transparent rounded-3 hover-text-teal px-3 py-2"
+              <button class="page-link border-0 text-dark bg-transparent rounded-3 hover-text-navy px-3 py-2"
                 style="font-weight: 600; font-size: 12px;"
                 @click="changePage(currentPage + 1)">Sau</button>
             </li>
@@ -320,47 +320,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.hover-text-teal:hover {
-  color: #0d9488 !important;
-}
-.text-teal {
-  color: #0d9488 !important;
-}
-.border-teal {
-  border-color: #0d9488 !important;
-}
-.bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
-}
-.bg-light-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.05) !important;
-}
-.bg-teal-gradient {
-  background-color: #0d9488;
-}
-.btn-teal-gradient {
-  background-color: #0d9488;
-  border: none;
-  color: white;
-}
-.btn-teal-gradient:hover {
-  background-color: #0f766e;
-  color: white;
-}
-.btn-outline-teal {
-  border: 1px solid #0d9488;
-  color: #0d9488;
-  background-color: transparent;
-}
-.btn-outline-teal:hover {
-  background-color: #0d9488;
-  color: white;
-}
-.hero-gradient {
-  background-color: #0f172a;
-}
-.text-gradient {
-  color: #ffffff;
+.hover-text-navy:hover {
+  color: var(--navy) !important;
 }
 .focus-none:focus {
   outline: none !important;
@@ -373,7 +334,7 @@ onUnmounted(() => {
   transition: transform 0.3s ease;
 }
 .book-card:hover .hover-zoom {
-  transform: scale(1.05) rotate(1deg);
+  transform: scale(1.05);
 }
 .truncate-1 {
   display: -webkit-box;
@@ -392,8 +353,8 @@ onUnmounted(() => {
   text-overflow: ellipsis;
 }
 .dropdown-item:hover {
-  background-color: rgba(13, 148, 136, 0.08) !important;
-  color: #0d9488 !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+  color: var(--navy) !important;
 }
 .custom-dropdown-menu::-webkit-scrollbar {
   width: 6px;
@@ -402,11 +363,8 @@ onUnmounted(() => {
   background: transparent;
 }
 .custom-dropdown-menu::-webkit-scrollbar-thumb {
-  background: rgba(13, 148, 136, 0.15);
-  border-radius: 10px;
-}
-.custom-dropdown-menu::-webkit-scrollbar-thumb:hover {
-  background: rgba(13, 148, 136, 0.3);
+  background: rgba(26, 54, 93, 0.2);
+  border-radius: 8px;
 }
 .grow {
   flex-grow: 1;

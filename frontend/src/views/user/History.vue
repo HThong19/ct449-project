@@ -3,7 +3,7 @@
     <!-- Header Page -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
         <h3 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-clock-history text-teal"></i> Lịch Sử Mượn Trả Sách
+          <i class="bi bi-clock-history text-navy"></i> Lịch Sử Mượn Trả Sách
         </h3>
     </div>
 
@@ -45,14 +45,14 @@
       <div class="col-10 col-sm-6 col-md-4 col-lg flex-shrink-0 flex-lg-shrink-1">
         <div 
           class="stat-card p-3 d-flex align-items-center gap-3"
-          :class="{ 'active-teal': selectedFilter === 'DANG_MUON' }"
+          :class="{ 'active-navy': selectedFilter === 'DANG_MUON' }"
           @click="selectedFilter = 'DANG_MUON'"
         >
-          <div class="icon-box bg-teal-subtle text-teal">
+          <div class="icon-box bg-primary-subtle text-navy">
             <i class="bi bi-book-half"></i>
           </div>
           <div>
-            <span class="stat-label text-teal">Đang mượn</span>
+            <span class="stat-label text-navy">Đang mượn</span>
             <h4 class="stat-value mb-0">{{ stats.active - stats.overdue }}</h4>
           </div>
         </div>
@@ -110,7 +110,7 @@
             <!-- Loader -->
             <tr v-if="isLoading">
               <td colspan="7" class="text-center py-5">
-                <div class="spinner-border text-teal" style="width: 2rem; height: 2rem;" role="status"></div>
+                <div class="spinner-border text-navy" style="width: 2rem; height: 2rem;" role="status"></div>
                 <p class="mt-2 text-muted fw-semibold mb-0" style="font-size: 13px;">Đang tải lịch sử...</p>
               </td>
             </tr>
@@ -191,7 +191,7 @@
               <td class="px-3 text-end">
                 <template v-if="phieu.trangThai === 'DANG_MUON' && !isOverdue(phieu.hanTra)">
                   <button v-if="phieu.trangThaiGiaHan === 'KHONG'"
-                    class="btn btn-outline-teal btn-sm rounded-pill fw-bold"
+                    class="btn btn-outline-primary btn-sm fw-bold"
                     style="font-size: 11px; padding: 6px 14px;"
                     @click="requestExtension(phieu._id)">
                     <i class="bi bi-calendar-plus me-1"></i> Xin gia hạn
@@ -371,22 +371,18 @@ onMounted(() => {
 
 <style scoped>
 .history-card {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 18px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   user-select: none;
 }
@@ -409,10 +405,10 @@ onMounted(() => {
   box-shadow: 0 8px 25px rgba(245, 158, 11, 0.1);
 }
 
-.stat-card.active-teal {
-  background: rgba(255, 255, 255, 1);
-  border-color: #0d9488;
-  box-shadow: 0 8px 25px rgba(13, 148, 136, 0.1);
+.stat-card.active-navy {
+  background: #fff;
+  border-color: var(--navy);
+  box-shadow: 0 8px 25px rgba(26, 54, 93, 0.1);
 }
 
 .stat-card.active-danger {
@@ -430,7 +426,7 @@ onMounted(() => {
 .icon-box {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -461,34 +457,16 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.btn-teal {
-  background-color: #0d9488;
-  color: white !important;
-  border-color: #0d9488;
-}
-
-.btn-teal:hover {
-  background-color: #0f766e;
-  border-color: #0f766e;
-}
-
-.btn-outline-teal {
-  color: #0d9488;
-  border-color: #0d9488;
-  background-color: transparent;
-}
-
-.btn-outline-teal:hover {
-  background-color: #0d9488;
-  color: white !important;
-}
-
 .text-teal {
-  color: #0d9488 !important;
+  color: var(--navy) !important;
 }
 
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+}
+
+.border-teal-subtle {
+  border-color: var(--bs-primary-border-subtle) !important;
 }
 
 .bg-warning-subtle {

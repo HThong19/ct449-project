@@ -4,19 +4,17 @@
       <!-- Top Section: Large Text -->
       <div class="text-center mb-4">
         <h1 class="display-5 fw-black text-dark mb-0 tracking-tight">
-          Kết Nối Với <span class="text-gradient">Thư viện Online</span>
+          Kết Nối Với <span class="text-navy">Thư viện Online</span>
         </h1>
       </div>
 
       <!-- Middle Section: Form in the center -->
       <div class="row mb-4 justify-content-center">
         <div class="col-lg-8 col-xl-7">
-          <div class="form-glass-card p-3 p-md-4 rounded-5 shadow-sm bg-white border border-light position-relative overflow-hidden">
-            <div class="card-glow-effect bg-success-glow"></div>
+          <div class="p-3 p-md-4 rounded-3 shadow-sm bg-white border">
+            <h3 class="fw-bold mb-4 text-dark text-center">Gửi Lời Nhắn</h3>
             
-            <h3 class="fw-bold mb-4 text-dark text-center position-relative z-1">Gửi Lời Nhắn</h3>
-            
-            <div class="position-relative z-1">
+            <div>
               <form @submit.prevent="submitForm">
                 <div class="row g-3">
                   <div class="col-md-6">
@@ -44,7 +42,7 @@
                     </div>
                   </div>
                   <div class="col-12 mt-3">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold rounded-pill shadow-sm py-2.5 btn-glow">
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm py-2.5">
                       <i class="bi bi-send-fill me-2"></i> Gửi Tin Nhắn
                     </button>
                   </div>
@@ -59,8 +57,8 @@
       <div class="row g-3 justify-content-center">
         <!-- Item 1: Dia Chi -->
         <div class="col-md-4">
-          <div class="contact-card-item d-flex align-items-center p-3 rounded-4 bg-white border border-light shadow-sm hover-lift h-100">
-            <div class="icon-circle icon-accent me-4 shadow-sm rounded-3">
+          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
+            <div class="icon-circle me-4 rounded-3">
               <i class="bi bi-geo-alt-fill fs-3"></i>
             </div>
             <div>
@@ -72,8 +70,8 @@
 
         <!-- Item 2: Email -->
         <div class="col-md-4">
-          <div class="contact-card-item d-flex align-items-center p-3 rounded-4 bg-white border border-light shadow-sm hover-lift h-100">
-            <div class="icon-circle icon-accent me-4 shadow-sm rounded-3">
+          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
+            <div class="icon-circle me-4 rounded-3">
               <i class="bi bi-envelope-fill fs-3"></i>
             </div>
             <div>
@@ -85,8 +83,8 @@
 
         <!-- Item 3: Dien Thoai -->
         <div class="col-md-4">
-          <div class="contact-card-item d-flex align-items-center p-3 rounded-4 bg-white border border-light shadow-sm hover-lift h-100">
-            <div class="icon-circle icon-accent me-4 shadow-sm rounded-3">
+          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
+            <div class="icon-circle me-4 rounded-3">
               <i class="bi bi-telephone-fill fs-3"></i>
             </div>
             <div>
@@ -116,35 +114,6 @@ const submitForm = () => {
 </script>
 
 <style scoped>
-.text-primary { color: var(--accent) !important; }
-.bg-primary { background-color: var(--accent) !important; }
-.border-primary { border-color: var(--accent) !important; }
-.btn-primary { background-color: var(--accent) !important; border-color: var(--accent) !important; }
-.btn-primary:hover { background-color: var(--accent-dark) !important; border-color: var(--accent-dark) !important; }
-.text-gradient {
-  color: var(--accent);
-}
-
-.form-glass-card {
-  border: 1px solid #f1f5f9;
-}
-
-.card-glow-effect {
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  filter: blur(60px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.bg-success-glow {
-  background-color: rgba(40, 167, 69, 0.06) !important;
-  bottom: -90px;
-  left: -90px;
-}
-
 .icon-circle {
   width: 50px;
   height: 50px;
@@ -152,40 +121,20 @@ const submitForm = () => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.4s ease;
-}
-
-.icon-accent {
-  background-color: rgba(var(--accent-rgb), 0.1) !important;
-  color: var(--accent) !important;
-}
-
-.contact-card-item {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid #f1f5f9 !important;
-}
-
-.contact-card-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(var(--accent-rgb), 0.15) !important;
-}
-
-.contact-card-item:hover .icon-circle {
-  transform: scale(1.1) rotate(5deg);
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--navy);
 }
 
 .custom-input {
-  background-color: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
+  background-color: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .custom-input:focus {
   background-color: #fff;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.15) !important;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.15) !important;
 }
 
 .form-floating > input.custom-input.form-control {
@@ -200,22 +149,13 @@ const submitForm = () => {
 }
 
 .form-floating label {
-  color: #6c757d;
+  color: var(--text-muted);
   padding-left: 1.25rem;
   padding-top: 0.8rem;
 }
 
 .form-floating > .form-control {
   padding-left: 1.25rem;
-}
-
-.btn-glow {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-glow:hover {
-  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.3) !important;
-  transform: translateY(-2px);
 }
 
 .fw-black {

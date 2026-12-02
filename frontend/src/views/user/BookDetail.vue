@@ -1,11 +1,11 @@
 <template>
   <div class="pt-3 text-start">
-    <button class="btn btn-back btn-sm rounded-pill shadow-sm px-3 py-2 mb-4 d-inline-flex align-items-center fw-semibold" @click="router.go(-1)">
+    <button class="btn btn-back btn-sm shadow-sm px-3 py-2 mb-4 d-inline-flex align-items-center fw-semibold" @click="router.go(-1)">
       <i class="bi bi-arrow-left me-2"></i> Quay lại
     </button>
 
     <div v-if="isLoading" class="text-center py-5 bg-white border border-light-subtle rounded-4 shadow-sm">
-      <div class="spinner-border" style="color: #0d9488;" role="status">
+      <div class="spinner-border text-navy" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>
       <p class="mt-3 text-muted small fw-semibold">Đang tải thông tin sách...</p>
@@ -15,7 +15,7 @@
       <!-- Left Column: Image Box -->
       <div class="col-12 col-md-4 d-flex justify-content-center">
         <div class="book-img-container w-100 max-w-sm sticky-top" style="top: 110px; z-index: 10;">
-          <img :src="getImageUrl(book.hinhAnh)" class="img-fluid rounded-4 shadow-sm w-100 object-fit-contain" style="max-height: 440px;" @error="handleImageError">
+          <img :src="getImageUrl(book.hinhAnh)" class="img-fluid rounded-3 shadow-sm w-100 object-fit-contain" style="max-height: 440px;" @error="handleImageError">
         </div>
       </div>
 
@@ -54,7 +54,7 @@
 
           <!-- Buttons -->
           <div class="d-flex align-items-center gap-3 mt-4">
-            <button v-if="!authStore.isAdmin" class="btn btn-borrow d-flex align-items-center gap-2"
+            <button v-if="!authStore.isAdmin" class="btn btn-primary d-flex align-items-center gap-2 px-4 py-2 fw-bold"
               :disabled="book.soQuyenHienTai <= 0 || cartStore.totalItems >= maxBorrowBooks"
               @click.stop="handleAddToCart(book)">
               <span v-if="book.soQuyenHienTai <= 0" class="d-flex align-items-center gap-1">
@@ -72,7 +72,7 @@
 
           <!-- System Alert warning -->
           <div class="alert-custom d-flex gap-3 mt-4">
-            <i class="bi bi-info-circle-fill shrink-0 mt-0.5" style="color: #0d9488; font-size: 1.1rem;"></i>
+            <i class="bi bi-info-circle-fill shrink-0 mt-0.5 text-navy" style="font-size: 1.1rem;"></i>
             <span>Độc giả vui lòng mang theo thẻ thư viện/CCCD đến thư viện để làm thủ tục nhận sách</span>
           </div>
         </div>
@@ -83,7 +83,7 @@
     <div v-else class="text-center py-5 bg-white border border-light-subtle rounded-4 p-4 shadow-sm">
       <h4 class="fw-bold text-dark mb-2">Không tìm thấy thông tin sách</h4>
       <p class="text-muted small mb-4">Sách có thể đã bị xóa hoặc đường dẫn không chính xác.</p>
-      <router-link to="/books" class="btn btn-borrow no-underline d-inline-flex align-items-center">
+      <router-link to="/books" class="btn btn-primary no-underline d-inline-flex align-items-center">
         Quay lại danh sách sách
       </router-link>
     </div>
@@ -174,29 +174,24 @@ onMounted(() => {
   transform: translateX(-3px);
 }
 .book-img-container {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-  transition: transform 0.3s ease;
-}
-.book-img-container:hover {
-  transform: translateY(-5px);
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
 }
 .book-badge {
-  background-color: rgba(13, 148, 136, 0.1);
-  color: #0d9488;
-  border: 1px solid rgba(13, 148, 136, 0.2);
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--navy);
+  border: 1px solid var(--bs-primary-border-subtle);
   font-weight: 700;
   padding: 0.35rem 0.85rem;
-  border-radius: 50px;
+  border-radius: 8px;
 }
 .book-title {
   font-size: 2.25rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text);
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
@@ -204,38 +199,19 @@ onMounted(() => {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-weight: 700;
 }
 .meta-value-price {
   font-size: 1.5rem;
   font-weight: 900;
-  color: #0d9488;
-}
-.btn-borrow {
-  background-color: #0d9488;
-  color: #ffffff;
-  border: none;
-  font-weight: 700;
-  padding: 0.85rem 2rem;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.2);
-}
-.btn-borrow:hover:not(:disabled) {
-  background-color: #0f766e;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
-}
-.btn-borrow:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+  color: var(--navy);
 }
 .alert-custom {
-  background-color: rgba(13, 148, 136, 0.05);
-  border: 1px solid rgba(13, 148, 136, 0.1);
-  color: #0f766e;
-  border-radius: 16px;
+  background-color: var(--bs-primary-bg-subtle);
+  border: 1px solid var(--bs-primary-border-subtle);
+  color: var(--navy);
+  border-radius: 8px;
   padding: 1rem 1.25rem;
   font-size: 0.85rem;
   line-height: 1.6;

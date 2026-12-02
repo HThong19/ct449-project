@@ -1,13 +1,13 @@
 <template>
-  <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center bg-light py-4 px-3 position-relative overflow-hidden">
+  <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center bg-page py-4 px-3 position-relative overflow-hidden">
     
     <div class="w-100 mx-auto" style="max-width: 960px;">
             <!-- Main Auth Card Centered -->
-      <div class="card border-0 shadow-lg rounded-4 overflow-hidden my-2">
+      <div class="card border-0 shadow-sm overflow-hidden my-2">
         <div class="row g-0">
           
           <!-- Left Banner Column -->
-          <div class="col-md-5 bg-teal-banner text-white p-4 p-lg-5 d-flex flex-column justify-content-center position-relative">
+          <div class="col-md-5 bg-navy-banner text-white p-4 p-lg-5 d-flex flex-column justify-content-center position-relative">
             <!-- Brand Title -->
             <div class="position-relative z-1 text-center">
               <div class="d-inline-flex align-items-center justify-content-center rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 p-3 mb-3 shadow-sm">
@@ -130,13 +130,13 @@
               <div class="form-check pt-1 m-0">
                 <input type="checkbox" v-model="agreeTerms" required class="form-check-input cursor-pointer" id="agreeTerms">
                 <label class="form-check-label text-secondary small cursor-pointer" for="agreeTerms">
-                  Tôi đồng ý với <a href="#" @click.prevent="showTerms" class="text-teal fw-bold text-decoration-none">Quy định mượn trả sách</a> của Thư viện.
+                  Tôi đồng ý với <a href="#" @click.prevent="showTerms" class="text-navy fw-bold text-decoration-none">Quy định mượn trả sách</a> của Thư viện.
                 </label>
               </div>
 
               <!-- Submit Button -->
               <button type="submit" 
-                class="btn btn-teal btn-lg rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 py-3 mt-2 text-white" 
+                class="btn btn-primary btn-lg fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 py-3 mt-2" 
                 :disabled="isLoading">
                 <span v-if="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
                 <i v-else class="bi bi-check-circle-fill fs-5"></i>
@@ -147,7 +147,7 @@
             <!-- Bottom Redirect -->
             <div class="text-center mt-4 pt-3 border-top">
               <span class="text-muted small">Bạn đã có tài khoản rồi? </span>
-              <router-link to="/login" class="fw-bold text-teal small text-decoration-none ms-1">
+              <router-link to="/login" class="fw-bold text-navy small text-decoration-none ms-1">
                 Đăng nhập ngay <i class="bi bi-arrow-right"></i>
               </router-link>
             </div>
@@ -230,27 +230,8 @@ const handleRegister = async () => {
 .cursor-pointer {
   cursor: pointer;
 }
-.bg-teal-banner {
-  background-color: #0d9488;
+.bg-navy-banner {
+  background-color: var(--navy);
   min-height: 380px;
-}
-.btn-teal {
-  background-color: #0d9488;
-  border-color: #0d9488;
-  color: white;
-}
-.btn-teal:hover {
-  background-color: #0f766e;
-  border-color: #0f766e;
-  color: white;
-}
-.text-teal {
-  color: #0d9488 !important;
-}
-.bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
-}
-.border-teal-subtle {
-  border-color: rgba(13, 148, 136, 0.25) !important;
 }
 </style>

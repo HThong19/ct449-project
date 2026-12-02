@@ -7,6 +7,7 @@
   --navy: #1a365d;
   --navy-dark: #12243f;
   --gold: #b8860b;
+  --accent-rgb: 26, 54, 93;
 
   /* Tên cũ, trỏ tạm về navy cho đến khi các trang bỏ class teal */
   --primary-start: var(--navy);
@@ -354,3 +355,4 @@ a {
 .bg-navy { background-color: var(--navy) !important; }
 .bg-navy-dark { background-color: var(--navy-dark) !important; }
 .text-navy { color: var(--navy) !important; }
+.border-navy { border-color: var(--navy) !important; }

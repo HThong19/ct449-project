@@ -10,7 +10,7 @@
 
     <!-- Loading State -->
     <div v-if="isLoadingProfile" class="profile-card text-center py-5">
-      <div class="spinner-border text-teal" style="width: 3rem; height: 3rem;" role="status">
+      <div class="spinner-border text-navy" style="width: 3rem; height: 3rem;" role="status">
         <span class="visually-hidden">Đang tải...</span>
       </div>
       <p class="mt-3 text-muted fw-semibold" style="font-size: 14px;">Đang tải hồ sơ...</p>
@@ -36,11 +36,11 @@
             <h4 class="fw-bold text-dark fs-5 mb-1">{{ user.hoLot }} {{ user.ten }} {{ user.hoTenNV }}</h4>
             
             <div class="text-muted mb-3 d-flex align-items-center justify-content-center gap-1.5" style="font-size: 13px;">
-              <i class="bi bi-telephone text-teal"></i> {{ user.dienThoai || user.soDienThoai }}
+              <i class="bi bi-telephone text-navy"></i> {{ user.dienThoai || user.soDienThoai }}
             </div>
 
             <div class="mb-4">
-              <span class="badge rounded-pill px-3 py-1.5 fw-semibold" :class="authStore.isAdmin ? 'bg-teal-subtle text-teal' : 'bg-primary-subtle text-primary'">
+              <span class="badge px-3 py-1.5 fw-semibold bg-primary-subtle text-navy">
                 {{ authStore.isAdmin ? 'Quản trị viên' : 'Thành viên Thư Viện' }}
               </span>
             </div>
@@ -58,7 +58,7 @@
             <!-- For Reader: Lịch sử mượn trả -->
             <router-link v-if="!authStore.isAdmin" to="/history" class="option-item d-flex align-items-center justify-content-between py-3 px-2 border-top border-light mt-auto">
               <div class="d-flex align-items-center gap-2.5">
-                <div class="icon-circle bg-teal-subtle text-teal">
+                <div class="icon-circle bg-primary-subtle text-navy">
                   <i class="bi bi-clock-history"></i>
                 </div>
                 <span class="option-text ms-2 fw-semibold text-secondary">Lịch sử mượn trả</span>
@@ -159,7 +159,7 @@
                 </div>
 
                 <div class="mt-4 text-end">
-                  <button type="submit" class="btn btn-teal d-inline-flex align-items-center justify-content-center gap-2" :disabled="isSavingProfile">
+                  <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2" :disabled="isSavingProfile">
                     <span v-if="isSavingProfile" class="spinner-border spinner-border-sm" role="status"></span>
                     <i v-else class="bi bi-check-circle"></i>
                     Lưu Thông Tin
@@ -187,7 +187,7 @@
                 </div>
                 
                 <div class="mt-4 text-end">
-                  <button type="submit" class="btn btn-orange d-inline-flex align-items-center justify-content-center gap-2" :disabled="isSavingPwd">
+                  <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2" :disabled="isSavingPwd">
                     <span v-if="isSavingPwd" class="spinner-border spinner-border-sm" role="status"></span>
                     <i v-else class="bi bi-shield-check"></i>
                     Cập Nhật Mật Khẩu
@@ -205,7 +205,7 @@
       <i class="bi bi-exclamation-circle text-danger display-4 mb-3"></i>
       <h4 class="fw-bold text-dark">Không thể tải thông tin</h4>
       <p class="text-muted mt-1" style="font-size: 13px;">Vui lòng tải lại trang hoặc đăng nhập lại.</p>
-      <button class="btn btn-outline-teal rounded-3 px-4 py-2 mt-3 fw-bold" @click="fetchProfile">Thử lại</button>
+      <button class="btn btn-outline-primary px-4 py-2 mt-3 fw-bold" @click="fetchProfile">Thử lại</button>
     </div>
   </div>
 </template>
@@ -419,12 +419,10 @@ onMounted(() => {
 
 <style scoped>
 .profile-card {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -438,9 +436,9 @@ onMounted(() => {
 
 .profile-card-header {
   height: 100px;
-  background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(59, 130, 246, 0.15));
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
+  background: var(--navy);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
 .avatar-wrapper {
@@ -466,35 +464,35 @@ onMounted(() => {
   right: 5px;
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, #0d9488, #3b82f6);
+  background: var(--navy);
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+  box-shadow: 0 4px 10px rgba(26, 54, 93, 0.3);
   transition: all 0.2s ease;
   border: 3px solid #ffffff;
 }
 
 .avatar-upload-btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.4);
+  box-shadow: 0 6px 14px rgba(26, 54, 93, 0.4);
 }
 
 .text-teal {
-  color: #0d9488 !important;
+  color: var(--navy) !important;
 }
 
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
 }
 
 .reputation-card {
   background-color: rgba(248, 250, 252, 0.8);
   border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 12px 16px;
   width: 100%;
 }
@@ -560,7 +558,7 @@ onMounted(() => {
 }
 
 .profile-tab-btn.active {
-  color: #0d9488;
+  color: var(--navy);
   font-weight: 700;
 }
 
@@ -571,7 +569,7 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #0d9488;
+  background-color: var(--navy);
   border-radius: 2px;
 }
 
@@ -587,7 +585,7 @@ onMounted(() => {
 .profile-input, .profile-select {
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 10px 16px;
   font-size: 13px;
   color: #1e293b;
@@ -596,15 +594,15 @@ onMounted(() => {
 
 .profile-input:focus, .profile-select:focus {
   background-color: #ffffff;
-  border-color: #0d9488;
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 4px rgba(26, 54, 93, 0.15);
   outline: none;
 }
 
 .gender-option-btn {
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 10px 16px;
   font-size: 13px;
   color: #475569;
@@ -623,10 +621,10 @@ onMounted(() => {
 }
 
 .gender-option-btn.active {
-  background-color: rgba(13, 148, 136, 0.1);
-  border-color: #0d9488;
-  color: #0d9488;
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+  background-color: var(--bs-primary-bg-subtle);
+  border-color: var(--navy);
+  color: var(--navy);
+  box-shadow: 0 0 0 4px rgba(26, 54, 93, 0.15);
 }
 
 .profile-input[readonly] {
@@ -636,52 +634,21 @@ onMounted(() => {
   border-color: #e2e8f0;
 }
 
-.btn-teal {
-  background-color: #0d9488;
-  border: none;
-  color: white;
-  border-radius: 12px;
-  padding: 11px 24px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.btn-teal:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(13, 148, 136, 0.25);
-  background-color: #0f766e;
-}
-
+.btn-teal,
 .btn-orange {
-  background-color: #ea580c;
+  background-color: var(--navy);
   border: none;
   color: white;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 11px 24px;
   font-size: 13px;
   font-weight: 700;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.btn-orange:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(234, 88, 12, 0.25);
-  background-color: #c2410c;
 }
 
 .btn-outline-teal {
-  border: 1px solid #0d9488;
-  color: #0d9488;
+  border: 1px solid var(--navy);
+  color: var(--navy);
   background-color: transparent;
-  transition: all 0.2s ease;
-}
-
-.btn-outline-teal:hover {
-  background-color: #0d9488;
-  color: white;
 }
 
 .option-item {
@@ -693,16 +660,16 @@ onMounted(() => {
 }
 
 .option-item:hover {
-  background-color: rgba(13, 148, 136, 0.04);
+  background-color: var(--bs-primary-bg-subtle);
 }
 
 .option-item:hover .option-text {
-  color: #0d9488 !important;
+  color: var(--navy) !important;
 }
 
 .option-item:hover .transition-arrow {
   transform: translateX(4px);
-  color: #0d9488 !important;
+  color: var(--navy) !important;
 }
 
 .icon-circle {
@@ -725,11 +692,11 @@ onMounted(() => {
 }
 
 .bg-primary-subtle {
-  background-color: rgba(59, 130, 246, 0.1) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
 }
 
 .text-primary {
-  color: #3b82f6 !important;
+  color: var(--navy) !important;
 }
 
 .transition-arrow {
