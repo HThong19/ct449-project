@@ -1,25 +1,9 @@
 <template>
   <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center bg-page py-4 px-3 position-relative overflow-hidden">
     
-    <div class="w-100 mx-auto" style="max-width: 960px;">
-            <!-- Main Auth Card Centered -->
+    <div class="w-100 mx-auto" style="max-width: 520px;">
       <div class="card border-0 shadow-sm overflow-hidden my-2">
-        <div class="row g-0">
-          
-          <!-- Left Banner Column -->
-          <div class="col-md-5 bg-navy-banner text-white p-4 p-lg-5 d-flex flex-column justify-content-center position-relative">
-            <!-- Brand Title -->
-            <div class="position-relative z-1 text-center">
-              <div class="d-inline-flex align-items-center justify-content-center rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 p-3 mb-3 shadow-sm">
-                <i class="bi bi-person-badge-fill text-white" style="font-size: 2rem;"></i>
-              </div>
-              <h1 class="fw-bold tracking-tight text-white mb-2 fs-2">Đăng Ký</h1>
-              <p class="small text-white-80 leading-relaxed mb-0">Trở thành thành viên chính thức để mượn và trải nghiệm hàng ngàn cuốn sách hấp dẫn.</p>
-            </div>
-          </div>
-
-          <!-- Right Register Form Column -->
-          <div class="col-md-7 p-4 p-lg-5 bg-white d-flex flex-column justify-content-center text-start">
+        <div class="p-4 p-lg-5 bg-white d-flex flex-column justify-content-center text-start">
             <div class="mb-4 text-center">
               <h3 class="fw-bold text-dark m-0 fs-3">Tạo Tài Khoản</h3>
             </div>
@@ -152,11 +136,8 @@
               </router-link>
             </div>
 
-          </div>
-
         </div>
       </div>
-
     </div>
 
   </div>
@@ -229,9 +210,5 @@ const handleRegister = async () => {
 <style scoped>
 .cursor-pointer {
   cursor: pointer;
-}
-.bg-navy-banner {
-  background-color: var(--navy);
-  min-height: 380px;
 }
 </style>

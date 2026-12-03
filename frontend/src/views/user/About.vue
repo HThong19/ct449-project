@@ -1,129 +1,216 @@
 <template>
-  <div class="about-page">
-    <div class="container py-4">
-      <div class="text-center mb-5">
-        <h1 class="display-5 fw-black text-dark mb-3 tracking-tight">
-          Về <span class="text-navy">Thư Viện Online</span>
-        </h1>
-        <div class="heading-line mx-auto mt-3"></div>
-      </div>
-      <div class="row g-4 mb-5 pb-4">
-        <div class="col-md-6">
-          <div class="h-100 p-5 rounded-3 shadow-sm border bg-white hover-lift">
-            <div class="d-flex align-items-center mb-4">
-              <div class="icon-circle me-3">
-                <i class="bi bi-compass-fill fs-3"></i>
-              </div>
-              <h3 class="fw-bold mb-0 text-dark">Sứ Mệnh Của Chúng Tôi</h3>
-            </div>
-            <p class="text-muted fs-5 lh-lg mb-0" style="text-align: justify;">
-              Thư Viện Online được thành lập với mục tiêu mang tri thức đến gần hơn với mọi người. Chúng tôi tin rằng mỗi cuốn sách là một cánh cửa mở ra thế giới mới, và việc tiếp cận những cánh cửa này cần phải dễ dàng, thuận tiện cho tất cả độc giả.
-            </p>
-          </div>
-        </div>
+  <article class="about">
+    <header>
+      <h1>Giới thiệu</h1>
+      <p>
+        Thư Viện Online dùng để tra cứu sách và gửi phiếu mượn.
+        Độc giả đăng ký bằng số điện thoại, chọn sách còn bản, rồi xem hạn trả trong lịch sử mượn.
+        Thủ thư duyệt phiếu trước khi sách được tính là đang mượn.
+      </p>
+    </header>
 
-        <div class="col-md-6">
-          <div class="h-100 p-5 rounded-3 shadow-sm border bg-white hover-lift">
-            <div class="d-flex align-items-center mb-4">
-              <div class="icon-circle me-3">
-                <i class="bi bi-eye-fill fs-3"></i>
-              </div>
-              <h3 class="fw-bold mb-0 text-dark">Tầm Nhìn Phát Triển</h3>
-            </div>
-            <p class="text-muted fs-5 lh-lg mb-0" style="text-align: justify;">
-              Trở thành nền tảng thư viện số hàng đầu, kiến tạo một hệ sinh thái học tập hiện đại và thông minh. Nơi kết nối hàng triệu tâm hồn yêu sách, đồng thời nuôi dưỡng tinh thần tự học, tự nghiên cứu sáng tạo suốt đời trong cộng đồng.
-            </p>
-          </div>
+    <section class="panel" aria-label="Quy định đang áp dụng">
+      <h2>Quy định đang áp dụng</h2>
+      <dl>
+        <div>
+          <dt>Số sách cùng lúc</dt>
+          <dd>{{ settings.soSachMuonToiDa }} cuốn</dd>
         </div>
-      </div>
-
-      <!-- Section 2: Core Values -->
-      <div class="mb-5 pb-4">
-        <div class="text-center mb-5">
-          <h2 class="fw-bolder text-navy display-6">Giá Trị Cốt Lõi</h2>
-          <div class="heading-line mx-auto"></div>
+        <div>
+          <dt>Thời hạn mỗi lượt</dt>
+          <dd>{{ settings.soNgayMuonToiDa }} ngày</dd>
         </div>
-        <div class="row g-4">
-          <!-- Value 1 -->
-          <div class="col-lg-4">
-            <div class="h-100 p-4 rounded-3 bg-white border shadow-sm text-center hover-lift">
-              <div class="icon-circle-lg mx-auto mb-4 rounded-circle">
-                <i class="bi bi-journal-bookmark-fill fs-2"></i>
-              </div>
-              <h4 class="fw-bold text-dark mb-3">Đa Dạng & Chất Lượng</h4>
-            </div>
-          </div>
-
-          <!-- Value 2 -->
-          <div class="col-lg-4">
-            <div class="h-100 p-4 rounded-3 bg-white border shadow-sm text-center hover-lift">
-              <div class="icon-circle-lg mx-auto mb-4 rounded-circle">
-                <i class="bi bi-arrow-left-right fs-2"></i>
-              </div>
-              <h4 class="fw-bold text-dark mb-3">Tối Ưu & Nhanh Chóng</h4>
-            </div>
-          </div>
-
-          <!-- Value 3 -->
-          <div class="col-lg-4">
-            <div class="h-100 p-4 rounded-3 bg-white border shadow-sm text-center hover-lift">
-              <div class="icon-circle-lg mx-auto mb-4 rounded-circle">
-                <i class="bi bi-people-fill fs-2"></i>
-              </div>
-              <h4 class="fw-bold text-dark mb-3">Văn Minh & Kết Nối</h4>
-            </div>
-          </div>
+        <div>
+          <dt>Gia hạn</dt>
+          <dd>1 lần</dd>
         </div>
-      </div>
-
-      <!-- Section 3: Commitment Card -->
-      <div class="p-5 rounded-3 shadow-sm border text-center bg-white">
-        <div class="max-w-700 mx-auto">
-          <i class="bi bi-patch-check-fill text-navy display-5 mb-3 d-inline-block"></i>
-          <h3 class="fw-bold text-dark mb-3">Cam Kết Của Chúng Tôi</h3>
-          <p class="text-muted fs-5 lh-lg mb-4">
-            Chúng tôi cam kết không ngừng đổi mới công nghệ, nâng cao chất lượng dịch vụ và cập nhật tài nguyên tri thức phong phú nhất để đồng hành cùng bạn trên con đường chinh phục đỉnh cao tri thức mới.
-          </p>
-          <router-link to="/books" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm">
-            <i class="bi bi-journal-richtext me-2"></i>Khám Phá Thư Viện Ngay
-          </router-link>
+        <div>
+          <dt>Phí trễ hạn</dt>
+          <dd>{{ formatFee(settings.phiPhatTrenNgay) }}</dd>
         </div>
-      </div>
-    </div>
-  </div>
+      </dl>
+      <p>
+        Xin gia hạn trước ngày hết hạn; sách đã trễ thì không gia hạn được.
+        Còn phiếu phạt chưa đóng, hoặc đang giữ sách quá hạn, thì chưa gửi phiếu mới.
+        Điểm uy tín dưới 50 sẽ tạm khóa quyền mượn.
+      </p>
+    </section>
+
+    <section class="flow">
+      <h2>Khi mượn một cuốn</h2>
+      <ol>
+        <li>
+          <div>
+            <strong>Tìm trong tủ sách</strong>
+            <span>Gõ tên sách hoặc lọc theo nhà xuất bản. Chỉ sách còn bản mới thêm được vào phiếu.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Gửi phiếu mượn</strong>
+            <span>Phiếu ở trạng thái chờ duyệt cho đến khi thủ thư xác nhận. Hạn trả tính từ lúc được duyệt.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Theo dõi trong lịch sử</strong>
+            <span>Xem sách đang mượn, ngày hết hạn và khoản phạt nếu trả trễ.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Trả hoặc xin gia hạn</strong>
+            <span>Gia hạn thêm một khoảng bằng thời hạn mượn, và chỉ một lần cho mỗi phiếu.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <router-link to="/books" class="btn btn-primary">Xem tủ sách</router-link>
+  </article>
 </template>
 
+<script setup>
+import { onMounted, ref } from 'vue';
+import api from '../../services/api';
+
+const settings = ref({
+  soNgayMuonToiDa: 14,
+  phiPhatTrenNgay: 5000,
+  soSachMuonToiDa: 5
+});
+
+const formatFee = (value) => `${Number(value || 0).toLocaleString('vi-VN')}đ/ngày`;
+
+onMounted(async () => {
+  try {
+    const res = await api.get('/settings');
+    const data = res.data?.data || res.data;
+    if (data) settings.value = { ...settings.value, ...data };
+  } catch {
+    // Giữ số mặc định của hệ thống khi chưa tải được quy định.
+  }
+});
+</script>
+
 <style scoped>
-.max-w-700 { max-width: 700px; margin-left: auto; margin-right: auto; }
-
-.icon-circle,
-.icon-circle-lg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background-color: var(--bs-primary-bg-subtle);
-  color: var(--navy);
+.about {
+  max-width: 720px;
+  margin: 12px auto 28px;
+  text-align: left;
 }
-.icon-circle {
-  width: 54px;
-  height: 54px;
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+header p,
+.panel p,
+.flow span {
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+header p {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.panel,
+.flow {
+  margin-top: 36px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-}
-.icon-circle-lg {
-  width: 76px;
-  height: 76px;
+  padding: 20px 22px 16px;
 }
 
-.heading-line {
-  width: 60px;
-  height: 4px;
-  background: var(--navy);
-  border-radius: 2px;
-  margin-top: 15px;
+dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 12px;
+  margin: 0;
 }
 
-.fw-black {
-  font-weight: 900;
+dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.panel p {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+ol {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 8px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+li::before {
+  content: counter(step, decimal-leading-zero);
+  counter-increment: step;
+  font-weight: 700;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+strong {
+  display: block;
+  font-weight: 600;
+}
+
+.flow span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+}
+
+.btn {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  dd {
+    font-size: 1.05rem;
+  }
 }
 </style>
