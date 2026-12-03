@@ -1,168 +1,187 @@
 <template>
-  <div class="contact-page position-relative overflow-hidden min-vh-100 py-3">
-    <div class="container position-relative z-1 py-2 py-lg-3">
-      <!-- Top Section: Large Text -->
-      <div class="text-center mb-4">
-        <h1 class="display-5 fw-black text-dark mb-0 tracking-tight">
-          Kết Nối Với <span class="text-navy">Thư viện Online</span>
-        </h1>
-      </div>
+  <article class="contact">
+    <header>
+      <h1>Liên hệ</h1>
+      <p>
+        Hỏi về phiếu mượn, sách quá hạn hoặc tài khoản.
+        Nên ghi số điện thoại đã đăng ký để đối chiếu được độc giả.
+      </p>
+    </header>
 
-      <!-- Middle Section: Form in the center -->
-      <div class="row mb-4 justify-content-center">
-        <div class="col-lg-8 col-xl-7">
-          <div class="p-3 p-md-4 rounded-3 shadow-sm bg-white border">
-            <h3 class="fw-bold mb-4 text-dark text-center">Gửi Lời Nhắn</h3>
-            
-            <div>
-              <form @submit.prevent="submitForm">
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <div class="form-floating">
-                      <input type="text" class="form-control custom-input" id="nameInput" placeholder="Họ và Tên" required>
-                      <label for="nameInput"><i class="bi bi-person me-2"></i>Họ và Tên</label>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-floating">
-                      <input type="email" class="form-control custom-input" id="emailInput" placeholder="Email" required>
-                      <label for="emailInput"><i class="bi bi-envelope me-2"></i>Email</label>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <div class="form-floating">
-                      <input type="text" class="form-control custom-input" id="subjectInput" placeholder="Tiêu Đề" required>
-                      <label for="subjectInput"><i class="bi bi-chat-square-text me-2"></i>Tiêu Đề</label>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <div class="form-floating">
-                      <textarea class="form-control custom-input" id="messageInput" placeholder="Nội Dung" style="height: 110px" required></textarea>
-                      <label for="messageInput"><i class="bi bi-pencil me-2"></i>Nội Dung Lời Nhắn...</label>
-                    </div>
-                  </div>
-                  <div class="col-12 mt-3">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm py-2.5">
-                      <i class="bi bi-send-fill me-2"></i> Gửi Tin Nhắn
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
+    <div class="layout">
+      <aside>
+        <dl>
+          <div>
+            <dt>Địa chỉ</dt>
+            <dd>123 Đường 3/2, Phường Tân An, TP. Cần Thơ</dd>
           </div>
-        </div>
-      </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:thuvien@online.vn">thuvien@online.vn</a></dd>
+          </div>
+          <div>
+            <dt>Điện thoại</dt>
+            <dd><a href="tel:+84123456789">+84 123 456 789</a></dd>
+          </div>
+        </dl>
+      </aside>
 
-      <!-- Bottom Section: 3 horizontal cards -->
-      <div class="row g-3 justify-content-center">
-        <!-- Item 1: Dia Chi -->
-        <div class="col-md-4">
-          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
-            <div class="icon-circle me-4 rounded-3">
-              <i class="bi bi-geo-alt-fill fs-3"></i>
-            </div>
-            <div>
-              <h6 class="fw-bold mb-1 text-dark">Địa Chỉ</h6>
-              <span class="text-muted small">123 Đường 3/2, Phường Tân An, TP. Cần Thơ</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 2: Email -->
-        <div class="col-md-4">
-          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
-            <div class="icon-circle me-4 rounded-3">
-              <i class="bi bi-envelope-fill fs-3"></i>
-            </div>
-            <div>
-              <h6 class="fw-bold mb-1 text-dark">Email</h6>
-              <span class="text-muted small">thuvien@online.vn</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 3: Dien Thoai -->
-        <div class="col-md-4">
-          <div class="d-flex align-items-center p-3 rounded-3 bg-white border shadow-sm hover-lift h-100">
-            <div class="icon-circle me-4 rounded-3">
-              <i class="bi bi-telephone-fill fs-3"></i>
-            </div>
-            <div>
-              <h6 class="fw-bold mb-1 text-dark">Điện Thoại</h6>
-              <span class="text-muted small">+84 123 456 789</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <form ref="formEl" @submit.prevent="submitForm">
+        <label>
+          Họ và tên
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          Tiêu đề
+          <input type="text" name="subject" required>
+        </label>
+        <label>
+          Nội dung
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Gửi lời nhắn</button>
+      </form>
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import Swal from 'sweetalert2';
 
+const formEl = ref(null);
+
 const submitForm = () => {
-    Swal.fire({
-        icon: 'success',
-        title: 'Đã gửi thành công!',
-        text: 'Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể.',
-        confirmButtonColor: '#1a365d',
-        background: '#fff',
-        backdrop: `rgba(0,0,0,0.4)`
-    });
+  Swal.fire({
+    icon: 'success',
+    title: 'Đã gửi lời nhắn',
+    text: 'Nội dung đã được ghi nhận.',
+    confirmButtonColor: '#1a365d'
+  }).then(() => {
+    formEl.value?.reset();
+  });
 };
 </script>
 
 <style scoped>
-.icon-circle {
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background-color: var(--bs-primary-bg-subtle);
-  color: var(--navy);
+.contact {
+  max-width: 860px;
+  margin: 12px auto 28px;
+  text-align: left;
 }
 
-.custom-input {
-  background-color: var(--page);
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+header p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+aside {
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
+  padding: 4px 16px;
 }
 
-.custom-input:focus {
-  background-color: #fff;
-  border-color: var(--navy);
-  box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.15) !important;
+dl {
+  margin: 0;
 }
 
-.form-floating > input.custom-input.form-control {
-  height: 3rem;
-  padding-top: 1.15rem;
-  padding-bottom: 0.25rem;
+dl > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.form-floating > input.custom-input.form-control:focus ~ label,
-.form-floating > input.custom-input.form-control:not(:placeholder-shown) ~ label {
-  transform: scale(0.85) translateY(-0.6rem) translateX(0.15rem);
+dl > div:last-child {
+  border-bottom: 0;
 }
 
-.form-floating label {
+dt {
+  font-size: 0.8rem;
   color: var(--text-muted);
-  padding-left: 1.25rem;
-  padding-top: 0.8rem;
+  margin-bottom: 2px;
 }
 
-.form-floating > .form-control {
-  padding-left: 1.25rem;
+dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-.fw-black {
-  font-weight: 900;
+a {
+  color: var(--navy);
+  text-decoration: none;
 }
 
-.tracking-tight {
-  letter-spacing: -0.02em;
+a:hover {
+  text-decoration: underline;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.15);
+}
+
+.btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
