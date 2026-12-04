@@ -114,7 +114,7 @@ const fetchSettings = async () => {
 const saveSettings = async () => {
     isSaving.value = true;
     try {
-        await api.post('/settings', settings.value);
+        await api.put('/settings', settings.value);
         notify.toastSuccess('Đã cập nhật quy định mượn trả thành công!');
         
         notifStore.addNotification({

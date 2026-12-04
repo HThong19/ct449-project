@@ -58,7 +58,7 @@ const seedPhieuMuonOnly = async () => {
                 const daysAgo = Math.floor(Math.random() * 80) + 5; // mượn cách đây 5 đến 85 ngày trước
                 ngayMuon = new Date(today.getTime() - daysAgo * 24 * 60 * 60 * 1000);
                 hanTra = new Date(ngayMuon.getTime() + 14 * 24 * 60 * 60 * 1000);
-                
+
                 // Ngày trả thực tế phải từ ngày mượn cho tới thời điểm hiện tại (today)
                 const maxReturnedDays = Math.max(1, daysAgo);
                 const returnedDays = Math.floor(Math.random() * maxReturnedDays) + 1;
